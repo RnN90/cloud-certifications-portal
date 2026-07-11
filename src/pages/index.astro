@@ -1,34 +1,92 @@
 ---
-import certifications from '../data/certifications.json';
+import certificationsData from '../data/certifications.json';
 import FilterSelect from '../components/FilterSelect.astro';
 
-const vendors = [...new Set(certifications.map((cert) => cert.vendor))].sort();
+function normalizeStatus(status) {
+  const value = String(status ?? '').trim().toLowerCase();
+
+  if (['active', 'valid', 'validated'].includes(value)) return 'active';
+  if (['expired', 'expirada'].includes(value)) return 'expired';
+  if (['non_expiring', 'non-expiring', 'non expiring', 'nonexpiring', 'legacy'].includes(value)) return 'non_expiring';
+
+  return 'active';
+}
+
+function compareCertifications(left, right) {
+  const leftIsMicrosoft = left.vendor === 'Microsoft';
+  const rightIsMicrosoft = right.vendor === 'Microsoft';
+
+  if (leftIsMicrosoft && !rightIsMicrosoft) return -1;
+  if (!leftIsMicrosoft && rightIsMicrosoft) return 1;
+
+  if (leftIsMicrosoft && rightIsMicrosoft) {
+    const statusOrder = {
+      active: 0,
+      non_expiring: 1,
+      expired: 2,
+    };
+
+    const leftOrder = statusOrder[left.status] ?? 99;
+    const rightOrder = statusOrder[right.status] ?? 99;
+
+    if (leftOrder !== rightOrder) return leftOrder - rightOrder;
+
+    const leftEarned = left.earnedAt ?? left.issuedAt ?? '';
+    const rightEarned = right.earnedAt ?? right.issuedAt ?? '';
+
+    return rightEarned.localeCompare(leftEarned);
+  }
+
+  return 0;
+}
+
+const certifications = certificationsData
+  .filter((cert) => cert.vendor === 'Microsoft')
+  .map((cert) => ({
+    ...cert,
+    status: normalizeStatus(cert.status),
+    badgeImage: cert.badgeImage ?? cert.badge ?? null,
+  }));
+
+const vendors = ['Microsoft'];
 const levels = [...new Set(certifications.map((cert) => cert.level))].sort();
 const categories = [...new Set(certifications.map((cert) => cert.category))].sort();
 const statuses = [...new Set(certifications.map((cert) => cert.status))].sort();
 
 const totalCertifications = certifications.length;
-const activeCertifications = certifications.filter((cert) => cert.status === 'Active').length;
+const validCertifications = certifications.filter((cert) => cert.status === 'active').length;
+const nonExpiringCertifications = certifications.filter((cert) => cert.status === 'non_expiring').length;
+const expiredCertifications = certifications.filter((cert) => cert.status === 'expired').length;
 
-const vendorCounts = vendors.map((vendor) => ({
-  vendor,
-  count: certifications.filter((cert) => cert.vendor === vendor).length,
-}));
+const vendorCounts = [{ vendor: 'Microsoft', count: certifications.length }];
 
-const now = new Date();
+const sortedCertifications = [...certifications].sort(compareCertifications);
 
 function formatDate(dateString) {
-  return new Date(dateString).toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
+  if (!dateString) return '—';
+
+  const [year, month, day] = dateString.split('-').map(Number);
+  if (!year || !month || !day) return '—';
+
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('pt-BR');
+}
+
+function statusLabel(status) {
+  if (status === 'active') return 'Válida';
+  if (status === 'expired') return 'Expirada';
+  return 'Não expira';
+}
+
+function validityText(cert) {
+  if (cert.status === 'expired') return `Expirada em ${formatDate(cert.expiresAt)}`;
+  if (cert.status === 'non_expiring') return 'Não expira';
+  return `Válida até ${formatDate(cert.expiresAt)}`;
 }
 
 function statusBadgeClass(status) {
-  if (status === 'Active') return 'badge-active';
-  if (status === 'Expired') return 'badge-expired';
-  return 'badge-renewal';
+  if (status === 'active') return 'badge-active';
+  if (status === 'expired') return 'badge-expired';
+  return 'badge-non-expiring';
 }
 
 function vendorAccent(vendor) {
@@ -50,18 +108,26 @@ function vendorAccent(vendor) {
           <p class="eyebrow">Cloud Certifications Portal</p>
           <h1>Cloud Certifications Portal</h1>
           <p class="intro">
-            Um portal pessoal para consolidar certificações e badges verificáveis de AWS, Microsoft, Oracle, Google Cloud, Red Hat e outros.
+            Um portal pessoal para consolidar certificações Microsoft e seus badges verificáveis.
           </p>
         </div>
 
         <div class="summary-grid">
           <article class="summary-card">
-            <p class="summary-label">Total de certificações</p>
+            <p class="summary-label">Total Microsoft</p>
             <strong>{totalCertifications}</strong>
           </article>
           <article class="summary-card">
-            <p class="summary-label">Certificações ativas</p>
-            <strong>{activeCertifications}</strong>
+            <p class="summary-label">Válidas</p>
+            <strong>{validCertifications}</strong>
+          </article>
+          <article class="summary-card">
+            <p class="summary-label">Não expiram</p>
+            <strong>{nonExpiringCertifications}</strong>
+          </article>
+          <article class="summary-card">
+            <p class="summary-label">Expiradas</p>
+            <strong>{expiredCertifications}</strong>
           </article>
           <article class="summary-card summary-vendors">
             <p class="summary-label">Total por vendor</p>
@@ -84,10 +150,22 @@ function vendorAccent(vendor) {
       </section>
 
       <section class="cards-grid" id="certifications-grid">
-        {certifications.map((cert) => (
-          <article class={`cert-card vendor-${vendorAccent(cert.vendor)}`}>
+        {sortedCertifications.map((cert) => (
+          <article
+            class={`cert-card vendor-${vendorAccent(cert.vendor)}`}
+            data-vendor={cert.vendor}
+            data-level={cert.level}
+            data-category={cert.category}
+            data-status={cert.status}
+          >
             <div class="card-top">
-              <img src={cert.badgeImage} alt={cert.name} class="badge-image" />
+              {cert.badgeImage ? (
+                <img src={cert.badgeImage} alt={cert.name} class="badge-image" />
+              ) : (
+                <div class="badge-fallback" aria-hidden="true">
+                  {cert.name.split(' ').slice(0, 2).map((word) => word[0]).join('').toUpperCase()}
+                </div>
+              )}
               <div>
                 <p class="vendor-label">{cert.vendor}</p>
                 <h2>{cert.name}</h2>
@@ -99,17 +177,21 @@ function vendorAccent(vendor) {
             </div>
             <div class="card-dates">
               <div>
-                <strong>Emitido</strong>
-                <span>{formatDate(cert.issuedAt)}</span>
+                <strong>Conquista</strong>
+                <span>{formatDate(cert.earnedAt ?? cert.issuedAt)}</span>
               </div>
               <div>
-                <strong>Expira</strong>
-                <span>{formatDate(cert.expiresAt)}</span>
+                <strong>Validade</strong>
+                <span>{validityText(cert)}</span>
               </div>
             </div>
             <div class="card-footer">
-              <span class={`status-badge ${statusBadgeClass(cert.status)}`}>{cert.status}</span>
-              <a href={cert.verificationUrl} target="_blank" rel="noreferrer" class="verify-link">Verificar</a>
+              <span class={`status-badge ${statusBadgeClass(cert.status)}`}>{statusLabel(cert.status)}</span>
+              {cert.verificationUrl ? (
+                <a href={cert.verificationUrl} target="_blank" rel="noreferrer" class="verify-link">Verificar</a>
+              ) : (
+                <span class="verify-link disabled">Sem verificação</span>
+              )}
             </div>
           </article>
         ))}

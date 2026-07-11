@@ -154,6 +154,19 @@ h1 {
   border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
+.badge-fallback {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 0.95rem;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 .vendor-label {
   margin: 0 0 0.5rem;
   font-size: 0.8rem;
@@ -227,7 +240,7 @@ h1 {
   color: #991b1b;
 }
 
-.badge-renewal {
+.badge-non-expiring {
   background: #fff7cd;
   color: #78350f;
 }
@@ -246,6 +259,12 @@ h1 {
 
 .verify-link:hover {
   background: #1e40af;
+}
+
+.verify-link.disabled {
+  background: #e2e8f0;
+  color: #475569;
+  cursor: default;
 }
 
 .vendor-aws {
