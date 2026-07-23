@@ -13,42 +13,40 @@ function normalizeStatus(status) {
 }
 
 function compareCertifications(left, right) {
-  const leftIsMicrosoft = left.vendor === 'Microsoft';
-  const rightIsMicrosoft = right.vendor === 'Microsoft';
+  const vendorPriority = {
+    Microsoft: 0,
+    AWS: 1,
+  };
 
-  if (leftIsMicrosoft && !rightIsMicrosoft) return -1;
-  if (!leftIsMicrosoft && rightIsMicrosoft) return 1;
+  const leftPriority = vendorPriority[left.vendor] ?? 99;
+  const rightPriority = vendorPriority[right.vendor] ?? 99;
 
-  if (leftIsMicrosoft && rightIsMicrosoft) {
-    const statusOrder = {
-      active: 0,
-      non_expiring: 1,
-      expired: 2,
-    };
+  if (leftPriority !== rightPriority) return leftPriority - rightPriority;
 
-    const leftOrder = statusOrder[left.status] ?? 99;
-    const rightOrder = statusOrder[right.status] ?? 99;
+  const statusOrder = {
+    active: 0,
+    non_expiring: 1,
+    expired: 2,
+  };
 
-    if (leftOrder !== rightOrder) return leftOrder - rightOrder;
+  const leftOrder = statusOrder[left.status] ?? 99;
+  const rightOrder = statusOrder[right.status] ?? 99;
 
-    const leftEarned = left.earnedAt ?? left.issuedAt ?? '';
-    const rightEarned = right.earnedAt ?? right.issuedAt ?? '';
+  if (leftOrder !== rightOrder) return leftOrder - rightOrder;
 
-    return rightEarned.localeCompare(leftEarned);
-  }
+  const leftEarned = left.earnedAt ?? left.issuedAt ?? '';
+  const rightEarned = right.earnedAt ?? right.issuedAt ?? '';
 
-  return 0;
+  return rightEarned.localeCompare(leftEarned);
 }
 
-const certifications = certificationsData
-  .filter((cert) => cert.vendor === 'Microsoft')
-  .map((cert) => ({
-    ...cert,
-    status: normalizeStatus(cert.status),
-    badgeImage: cert.badgeImage ?? cert.badge ?? null,
-  }));
+const certifications = certificationsData.map((cert) => ({
+  ...cert,
+  status: normalizeStatus(cert.status),
+  badgeImage: cert.badgeImage ?? cert.badge ?? null,
+}));
 
-const vendors = ['Microsoft'];
+const vendors = [...new Set(certifications.map((cert) => cert.vendor))].sort((left, right) => left.localeCompare(right));
 const levels = [...new Set(certifications.map((cert) => cert.level))].sort();
 const categories = [...new Set(certifications.map((cert) => cert.category))].sort();
 const statuses = [...new Set(certifications.map((cert) => cert.status))].sort();
@@ -58,7 +56,14 @@ const validCertifications = certifications.filter((cert) => cert.status === 'act
 const nonExpiringCertifications = certifications.filter((cert) => cert.status === 'non_expiring').length;
 const expiredCertifications = certifications.filter((cert) => cert.status === 'expired').length;
 
-const vendorCounts = [{ vendor: 'Microsoft', count: certifications.length }];
+const vendorCounts = Object.entries(
+  certifications.reduce((acc, cert) => {
+    acc[cert.vendor] = (acc[cert.vendor] ?? 0) + 1;
+    return acc;
+  }, {})
+)
+  .map(([vendor, count]) => ({ vendor, count }))
+  .sort((left, right) => left.vendor.localeCompare(right.vendor));
 
 const sortedCertifications = [...certifications].sort(compareCertifications);
 
@@ -108,13 +113,13 @@ function vendorAccent(vendor) {
           <p class="eyebrow">Cloud Certifications Portal</p>
           <h1>Cloud Certifications Portal</h1>
           <p class="intro">
-            Um portal pessoal para consolidar certificações Microsoft e seus badges verificáveis.
+            Um portal pessoal para consolidar certificações Microsoft, AWS e seus badges verificáveis.
           </p>
         </div>
 
         <div class="summary-grid">
           <article class="summary-card">
-            <p class="summary-label">Total Microsoft</p>
+            <p class="summary-label">Total certificações</p>
             <strong>{totalCertifications}</strong>
           </article>
           <article class="summary-card">

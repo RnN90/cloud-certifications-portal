@@ -11,7 +11,7 @@
     "expiresAt": "2026-10-30",
     "doesNotExpire": false,
     "badge": "microsoft-azure-network-engineer-associate",
-    "badgeImage": "/badges/microsoft-azure-network-engineer-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Network Engineer Associate.png"
   },
   {
     "name": "Microsoft Certified: DevOps Engineer Expert",
@@ -25,7 +25,7 @@
     "expiresAt": "2026-11-11",
     "doesNotExpire": false,
     "badge": "microsoft-devops-engineer-expert",
-    "badgeImage": "/badges/microsoft-devops-engineer-expert.svg"
+    "badgeImage": "/badges/Microsoft Certified - DevOps Engineer Expert.png"
   },
   {
     "name": "Microsoft Certified: Windows Server Hybrid Administrator Associate",
@@ -39,7 +39,7 @@
     "expiresAt": "2026-12-03",
     "doesNotExpire": false,
     "badge": "microsoft-windows-server-hybrid-administrator-associate",
-    "badgeImage": "/badges/microsoft-windows-server-hybrid-administrator-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Windows Server Hybrid Administrator Associate.png"
   },
   {
     "name": "Microsoft Certified: Information Security Administrator Associate",
@@ -53,7 +53,7 @@
     "expiresAt": "2026-12-06",
     "doesNotExpire": false,
     "badge": "microsoft-information-security-administrator-associate",
-    "badgeImage": "/badges/microsoft-information-security-administrator-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Security Engineer Associate.png"
   },
   {
     "name": "Microsoft Certified: Azure Security Engineer Associate",
@@ -67,7 +67,7 @@
     "expiresAt": "2026-12-11",
     "doesNotExpire": false,
     "badge": "microsoft-azure-security-engineer-associate",
-    "badgeImage": "/badges/microsoft-azure-security-engineer-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Security Engineer Associate.png"
   },
   {
     "name": "Microsoft 365 Certified: Teams Administrator Associate",
@@ -81,7 +81,7 @@
     "expiresAt": "2027-01-15",
     "doesNotExpire": false,
     "badge": "microsoft-teams-administrator-associate",
-    "badgeImage": "/badges/microsoft-teams-administrator-associate.svg"
+    "badgeImage": "/badges/Microsoft 365 Certified - Teams Administrator Associate.png"
   },
   {
     "name": "Microsoft Certified: Azure Developer Associate",
@@ -95,7 +95,7 @@
     "expiresAt": "2027-02-10",
     "doesNotExpire": false,
     "badge": "microsoft-azure-developer-associate",
-    "badgeImage": "/badges/microsoft-azure-developer-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Developer Associate.png"
   },
   {
     "name": "Microsoft 365 Certified: Administrator Expert",
@@ -109,7 +109,7 @@
     "expiresAt": "2027-02-10",
     "doesNotExpire": false,
     "badge": "microsoft-365-administrator-expert",
-    "badgeImage": "/badges/microsoft-365-administrator-expert.svg"
+    "badgeImage": "/badges/Microsoft 365 Certified - Teams Administrator Associate.png"
   },
   {
     "name": "Microsoft Certified: Azure Administrator Associate",
@@ -123,7 +123,7 @@
     "expiresAt": "2027-02-17",
     "doesNotExpire": false,
     "badge": "microsoft-azure-administrator-associate",
-    "badgeImage": "/badges/microsoft-azure-administrator-associate.png"
+    "badgeImage": "/badges/Microsoft Certified - Azure Administrator Associate.png"
   },
   {
     "name": "Microsoft Certified: Azure Solutions Architect Expert",
@@ -137,7 +137,7 @@
     "expiresAt": "2027-02-19",
     "doesNotExpire": false,
     "badge": "microsoft-azure-solutions-architect-expert",
-    "badgeImage": "/badges/microsoft-azure-solutions-architect-expert.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Solutions Architect Expert.png"
   },
   {
     "name": "Microsoft Certified: Cybersecurity Architect Expert",
@@ -151,7 +151,7 @@
     "expiresAt": "2027-03-24",
     "doesNotExpire": false,
     "badge": "microsoft-cybersecurity-architect-expert",
-    "badgeImage": "/badges/microsoft-cybersecurity-architect-expert.svg"
+    "badgeImage": "/badges/Microsoft Certified - Cybersecurity Architect Expert.png"
   },
   {
     "name": "Microsoft Certified: Azure Virtual Desktop Specialty",
@@ -165,7 +165,7 @@
     "expiresAt": "2027-04-30",
     "doesNotExpire": false,
     "badge": "microsoft-azure-virtual-desktop-specialty",
-    "badgeImage": "/badges/microsoft-azure-virtual-desktop-specialty.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Virtual Desktop Specialty.png"
   },
   {
     "name": "Microsoft Certified: Identity and Access Administrator Associate",
@@ -179,7 +179,7 @@
     "expiresAt": "2027-06-18",
     "doesNotExpire": false,
     "badge": "microsoft-identity-and-access-administrator-associate",
-    "badgeImage": "/badges/microsoft-identity-and-access-administrator-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Identity and Access Administrator Associate.png"
   },
   {
     "name": "Microsoft Certified: Security Operations Analyst Associate",
@@ -193,10 +193,10 @@
     "expiresAt": "2027-07-16",
     "doesNotExpire": false,
     "badge": "microsoft-security-operations-analyst-associate",
-    "badgeImage": "/badges/microsoft-security-operations-analyst-associate.svg"
+    "badgeImage": "/badges/Microsoft Certified - Security Operations Analyst Associate.png"
   },
   {
-    "name": "Microsoft Certified: Azure AI Fundamentals (AI-900)",
+    "name": "Microsoft Certified: Azure AI Fundamentals",
     "vendor": "Microsoft",
     "level": "Fundamentals",
     "category": "AI",
@@ -207,10 +207,10 @@
     "expiresAt": null,
     "doesNotExpire": true,
     "badge": "microsoft-azure-ai-fundamentals",
-    "badgeImage": ""
+    "badgeImage": "/badges/Microsoft Certified - Azure Fundamentals.png"
   },
   {
-    "name": "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+    "name": "Microsoft Certified: Azure Data Fundamentals",
     "vendor": "Microsoft",
     "level": "Fundamentals",
     "category": "Data",
@@ -221,7 +221,7 @@
     "expiresAt": null,
     "doesNotExpire": true,
     "badge": "microsoft-azure-data-fundamentals",
-    "badgeImage": ""
+    "badgeImage": "/badges/Microsoft Certified - Azure Fundamentals.png"
   },
   {
     "name": "MCSA: Windows Server 2016",
@@ -235,10 +235,10 @@
     "expiresAt": null,
     "doesNotExpire": true,
     "badge": "microsoft-mcsa-windows-server-2016",
-    "badgeImage": "/badges/microsoft-mcsa-windows-server-2016.svg"
+    "badgeImage": "/badges/MCSA - Windows Server 2016.png"
   },
   {
-    "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+    "name": "Microsoft Certified: Azure Fundamentals",
     "vendor": "Microsoft",
     "level": "Fundamentals",
     "category": "Azure",
@@ -249,10 +249,10 @@
     "expiresAt": null,
     "doesNotExpire": true,
     "badge": "microsoft-azure-fundamentals",
-    "badgeImage": "/badges/microsoft-azure-fundamentals.svg"
+    "badgeImage": "/badges/Microsoft Certified - Azure Fundamentals.png"
   },
   {
-    "name": "Microsoft 365 Certified: Fundamentals (MS-900)",
+    "name": "Microsoft 365 Certified: Fundamentals",
     "vendor": "Microsoft",
     "level": "Fundamentals",
     "category": "Microsoft 365",
@@ -263,7 +263,7 @@
     "expiresAt": null,
     "doesNotExpire": true,
     "badge": "microsoft-365-fundamentals",
-    "badgeImage": "/badges/microsoft-365-fundamentals.svg"
+    "badgeImage": "/badges/Microsoft 365 Certified - Fundamentals.png"
   },
   {
     "name": "MCSA: Windows Server 2012",
@@ -277,7 +277,7 @@
     "expiresAt": null,
     "doesNotExpire": true,
     "badge": "microsoft-mcsa-windows-server-2012",
-    "badgeImage": "/badges/microsoft-mcsa-windows-server-2012.svg"
+    "badgeImage": "/badges/MCSA - Windows Server 2012.png"
   },
   {
     "name": "Microsoft Certified: Information Protection Administrator Associate",
@@ -291,7 +291,7 @@
     "expiresAt": "2026-05-14",
     "doesNotExpire": false,
     "badge": "microsoft-information-protection-administrator-associate",
-    "badgeImage": ""
+    "badgeImage": "/badges/Microsoft Certified- Information Protection Administrator Associate.png"
   },
   {
     "name": "Microsoft 365 Certified: Security Administrator Associate",
@@ -305,6 +305,146 @@
     "expiresAt": "2024-11-13",
     "doesNotExpire": false,
     "badge": "microsoft-365-security-administrator-associate",
-    "badgeImage": ""
+    "badgeImage": "/badges/Microsoft 365 Certified - Security Administrator Associate.png"
+  },
+  {
+    "name": "Microsoft Certified Trainer (MCT)",
+    "vendor": "Microsoft",
+    "level": "Trainer",
+    "category": "Training",
+    "code": "MCT",
+    "slug": "microsoft-certified-trainer",
+    "status": "active",
+    "earnedAt": "2021-06-09",
+    "expiresAt": "2026-01-22",
+    "doesNotExpire": true,
+    "badge": "microsoft-certified-trainer",
+    "badgeImage": "/badges/Microsoft Certified Trainer (MCT).png"
+  },
+  {
+    "name": "AWS Certified Generative AI Developer – Professional",
+    "vendor": "AWS",
+    "level": "Professional",
+    "category": "AI",
+    "code": "AIP",
+    "slug": "aws-certified-generative-ai-developer-professional",
+    "status": "active",
+    "earnedAt": "2026-07-18",
+    "expiresAt": "2029-07-18",
+    "doesNotExpire": false,
+    "badge": "aws-certified-generative-ai-developer-professional",
+    "badgeImage": "/badges/AWS Certified Generative AI Developer - Professional.png"
+  },
+  {
+    "name": "AWS Certified Advanced Networking – Specialty",
+    "vendor": "AWS",
+    "level": "Specialty",
+    "category": "Networking",
+    "code": "ANS",
+    "slug": "aws-certified-advanced-networking-specialty",
+    "status": "active",
+    "earnedAt": "2026-05-30",
+    "expiresAt": "2029-05-30",
+    "doesNotExpire": false,
+    "badge": "aws-certified-advanced-networking-specialty",
+    "badgeImage": "/badges/AWS Certified Advanced Networking – Specialty.png"
+  },
+  {
+    "name": "AWS Certified CloudOps Engineer – Associate",
+    "vendor": "AWS",
+    "level": "Associate",
+    "category": "Operations",
+    "code": "",
+    "slug": "aws-certified-cloudops-engineer-associate",
+    "status": "active",
+    "earnedAt": "2024-12-14",
+    "expiresAt": "2027-12-14",
+    "doesNotExpire": false,
+    "badge": "aws-certified-cloudops-engineer-associate",
+    "badgeImage": "/badges/AWS Certified CloudOps Engineer – Associate.png"
+  },
+  {
+    "name": "AWS Certified Data Engineer – Associate",
+    "vendor": "AWS",
+    "level": "Associate",
+    "category": "Data",
+    "code": "DEA",
+    "slug": "aws-certified-data-engineer-associate",
+    "status": "active",
+    "earnedAt": "2026-03-21",
+    "expiresAt": "2029-07-18",
+    "doesNotExpire": false,
+    "badge": "aws-certified-data-engineer-associate",
+    "badgeImage": "/badges/AWS Certified Data Engineer – Associate.png"
+  },
+  {
+    "name": "AWS Certified Machine Learning Engineer – Associate",
+    "vendor": "AWS",
+    "level": "Associate",
+    "category": "Machine Learning",
+    "code": "MLA",
+    "slug": "aws-certified-machine-learning-engineer-associate",
+    "status": "active",
+    "earnedAt": "2026-03-09",
+    "expiresAt": "2029-07-18",
+    "doesNotExpire": false,
+    "badge": "aws-certified-machine-learning-engineer-associate",
+    "badgeImage": "/badges/AWS Certified Machine Learning Engineer – Associate.png"
+  },
+  {
+    "name": "AWS Certified AI Practitioner",
+    "vendor": "AWS",
+    "level": "Foundational",
+    "category": "AI",
+    "code": "AIF",
+    "slug": "aws-certified-ai-practitioner",
+    "status": "active",
+    "earnedAt": "2025-12-13",
+    "expiresAt": "2029-07-18",
+    "doesNotExpire": false,
+    "badge": "aws-certified-ai-practitioner",
+    "badgeImage": "/badges/AWS Certified AI Practitioner.png"
+  },
+  {
+    "name": "AWS Certified Security – Specialty",
+    "vendor": "AWS",
+    "level": "Specialty",
+    "category": "Security",
+    "code": "SCS",
+    "slug": "aws-certified-security-specialty",
+    "status": "active",
+    "earnedAt": "2024-05-04",
+    "expiresAt": "2027-05-04",
+    "doesNotExpire": false,
+    "badge": "aws-certified-security-specialty",
+    "badgeImage": "/badges/AWS Certified Security – Specialty.png"
+  },
+  {
+    "name": "AWS Certified Solutions Architect – Associate",
+    "vendor": "AWS",
+    "level": "Associate",
+    "category": "Architecture",
+    "code": "SAA",
+    "slug": "aws-certified-solutions-architect-associate",
+    "status": "active",
+    "earnedAt": "2023-12-14",
+    "expiresAt": "2026-12-14",
+    "doesNotExpire": false,
+    "badge": "aws-certified-solutions-architect-associate",
+    "badgeImage": "/badges/AWS Certified Solutions Architect – Associate.png"
+  },
+  {
+    "name": "AWS Certified Cloud Practitioner",
+    "vendor": "AWS",
+    "level": "Foundational",
+    "category": "Cloud Fundamentals",
+    "code": "CLF",
+    "slug": "aws-certified-cloud-practitioner",
+    "status": "active",
+    "earnedAt": "2022-11-26",
+    "expiresAt": "2029-07-18",
+    "doesNotExpire": false,
+    "badge": "aws-certified-cloud-practitioner",
+    "badgeImage": "/badges/AWS Certified Cloud Practitioner.png"
   }
 ]
