@@ -1,0 +1,16 @@
+services:
+  cloud-certifications-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cloud-certifications-portal:local
+    container_name: cloud-certifications-portal
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
