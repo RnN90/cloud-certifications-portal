@@ -2,7 +2,7 @@
 
 This guide takes a working portal to a public address. Nothing here is required to run or build the portal locally.
 
-> The workflow has been checked locally and in Microsoft's emulator, but not yet against a real Azure resource. Treat your first deployment as a test.
+> This procedure published the project's own portal in December 2026, on the Free plan. Azure and GitHub change over time: if a step fails, compare it with the linked Microsoft documentation.
 
 ## How it works
 

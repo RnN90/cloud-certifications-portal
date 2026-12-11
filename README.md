@@ -91,7 +91,6 @@ Azure Static Web Apps is the documented way to publish. The workflow deploys the
 - The portal must be at the root of a domain, not in a subfolder.
 - English and Brazilian Portuguese texts are built in. Other languages need their texts in `portal.json`.
 - Visitors who chose the non-default theme may see the default one for an instant while the page loads.
-- The Azure deployment has been tested only in Microsoft's local emulator, not yet against a real resource.
 
 ## Contributing and security
 
