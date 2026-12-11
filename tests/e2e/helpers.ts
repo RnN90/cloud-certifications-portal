@@ -2,8 +2,14 @@ import type { Page } from "@playwright/test";
 
 export const themes = ["dark", "light"] as const;
 
+// The reference site, used only to record its images, keeps the theme under another key.
+const themeKey = process.env["PARITY_BASE_URL"] ? "rnncorp-theme" : "certifications-portal-theme";
+
 export async function presetTheme(page: Page, theme: (typeof themes)[number]) {
-  await page.addInitScript((value) => localStorage.setItem("rnncorp-theme", value), theme);
+  await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+    themeKey,
+    theme,
+  ] as const);
 }
 
 /** Scrolls through the page so every lazy badge loads, then returns to the top. */

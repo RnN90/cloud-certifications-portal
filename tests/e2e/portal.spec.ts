@@ -40,12 +40,15 @@ test("has no horizontal overflow", async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
-test("404 page fits the screen without scrolling", async ({ page }) => {
+test("404 page fits the screen and leads back to the catalog", async ({ page }) => {
   await page.goto("/404.html");
   const extra = await page.evaluate(
     () => document.documentElement.scrollHeight - document.documentElement.clientHeight,
   );
   expect(extra).toBe(0);
+
+  await page.getByRole("link").click();
+  await expect(page.locator("main li")).toHaveCount(names.length);
 });
 
 test("toggles the theme by keyboard and remembers it", async ({ page }) => {

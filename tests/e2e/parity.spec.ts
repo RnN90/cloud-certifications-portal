@@ -5,10 +5,11 @@ import { loadAllBadges, presetTheme, themes } from "./helpers";
 
 const recordingReference = !!process.env["PARITY_BASE_URL"];
 
-// The header and the fixed background glow differ in position between the two sites,
-// so both are hidden and only the catalog itself is compared.
+// The reference header, the fixed background glow and the theme toggle beside the portal title
+// differ between the two sites, so they are hidden and only the catalog itself is compared.
 const contentOnly = `
   header, .pointer-events-none.fixed { display: none !important; }
+  main button { visibility: hidden !important; }
 `;
 
 for (const theme of themes) {
@@ -18,14 +19,15 @@ for (const theme of themes) {
     await page.goto(process.env["PARITY_PATH"] ?? "/", { waitUntil: "networkidle" });
     await page.addStyleTag({ content: contentOnly });
     if (!recordingReference) {
-      // UI Refinement 01 removed this label on purpose. Putting it back for the comparison
-      // proves that it is the only difference: everything else must match to the pixel.
+      // UI Refinement 01 removed this label on purpose. It is put back only for the comparison,
+      // so that everything else in the catalog must still match to the pixel.
       await page.locator("main h1").evaluate((title) => {
         const label = document.createElement("p");
         label.className = "font-mono text-xs uppercase tracking-[0.3em] text-primary";
         label.textContent = "/certificacoes";
-        title.before(label);
-        title.style.marginTop = "0.75rem";
+        const titleRow = title.parentElement!;
+        titleRow.before(label);
+        titleRow.style.marginTop = "0.75rem";
       });
     }
     await loadAllBadges(page);
