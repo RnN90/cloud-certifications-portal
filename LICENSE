@@ -19,20 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope. This license covers only the material that its copyright holder can
-license: the source code, documentation, configuration and the images drawn
-for this project. It does not cover, and grants no right to use or
-redistribute:
-
-- certification badges, including everything in portal/badges/;
-- names, trademarks and logos of certification providers or other third
-  parties;
-- the personal certification data in portal/;
-- fonts and libraries, which keep their own licenses, listed in
-  public/third-party-licenses.txt and public/fonts/;
-- any other content subject to third-party rights.
-
-See docs/assets.md for details.
