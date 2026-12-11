@@ -34,10 +34,10 @@ for tool in az gh; do command -v "$tool" >/dev/null || die "$tool is required (A
 gh auth status >/dev/null 2>&1 || die "not signed in to GitHub: run gh auth login"
 export AZURE_CORE_ONLY_SHOW_ERRORS=true
 
-# Environment: only the chosen branch may deploy, without a reviewer.
+# Environment: only the chosen branch may deploy, without a reviewer, and admins cannot skip that.
 # The human approval is the merge of the pull request.
 gh api -X PUT "repos/$repo/environments/$environment" --silent --input - <<JSON
-{"reviewers": [], "wait_timer": 0, "deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}
+{"reviewers": [], "wait_timer": 0, "can_admins_bypass": false, "deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}
 JSON
 policies="$(gh api "repos/$repo/environments/$environment/deployment-branch-policies" --jq '[.branch_policies[] | "\(.type):\(.name)"] | join(" ")')"
 case " $policies " in

@@ -63,6 +63,12 @@ describe("structure", () => {
       'portal.json: defaultTheme: "blue" must be one of dark, light',
     ],
     [
+      "insecure address",
+      "portal.json",
+      (p) => (p.seo.url = "http://example.com"),
+      'portal.json: seo.url: "http://example.com" is not valid. Public HTTPS address of the portal, without a path, such as "https://certifications.example.com". Used for the canonical link, Open Graph and the production smoke test.',
+    ],
+    [
       "wrong type",
       "portal.json",
       (p) => (p.seo.indexable = "yes"),

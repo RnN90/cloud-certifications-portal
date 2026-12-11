@@ -52,7 +52,7 @@ infra/azure/connect-github.sh \
   --repo <owner>/<repository>
 ```
 
-The script creates the `production` environment, allows deployments only from `main`, and stores the deployment token as the environment secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The token goes from Azure to GitHub in memory: it is not printed or saved to a file.
+The script creates the `production` environment, allows deployments only from `main` without an administrator bypass, and stores the deployment token as the environment secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The token goes from Azure to GitHub in memory: it is not printed or saved to a file.
 
 The environment has no required reviewers. Approving and merging the pull request is the human approval, and the deployment then runs on its own. If you want to approve each deployment too, add yourself as a reviewer in **Settings → Environments → production**, and leave **Prevent self-review** off so that you can approve your own deployments.
 
@@ -105,11 +105,23 @@ Then run `connect-github.sh` again for each environment.
 
 ## Custom domain and HTTPS
 
-1. In the Azure portal, open the resource and go to **Custom domains → Add**.
-2. Create the DNS record that Azure shows: usually a `CNAME` for `www`-style addresses, or an `ALIAS`/`ANAME` record for a root domain.
-3. Wait for validation. Azure then issues and renews the certificate at no extra cost.
+The Free plan allows two custom domains per app, with certificates that Azure issues and renews at no cost.
 
-When the final address works, set `seo.indexable` to `true` in `portal.json` if search engines should find the portal.
+1. At your DNS provider, create a `CNAME` record from the subdomain, such as `certifications`, to the app's address, ending in `azurestaticapps.net`. With Cloudflare, set the proxy status to **DNS only**: Azure must answer directly to validate the domain and issue the certificate.
+2. Check that the name resolves: `dig +short CNAME certifications.example.com`.
+3. Add the domain to the app:
+
+   ```bash
+   az staticwebapp hostname set --name swa-my-portal-prd --resource-group rg-my-portal-prd \
+     --subscription <subscription-id> --hostname certifications.example.com
+   ```
+
+4. Wait until `az staticwebapp hostname list` shows the domain as `Ready`. Issuing the certificate can take several minutes.
+5. Set `seo.url` in `portal.json` to the new address and merge it. The canonical link then points to it, and the smoke test also checks it after every deployment, including its certificate and the redirect from HTTP.
+
+A root domain, such as `example.com`, needs an `ALIAS`, `ANAME` or flattened `CNAME` record instead; see [Microsoft's guide](https://learn.microsoft.com/azure/static-web-apps/custom-domain). The default `azurestaticapps.net` address keeps working.
+
+When the final address works, set `seo.indexable` to `true` if search engines should find the portal. `robots.txt` and the page metadata change together.
 
 ## Hosting settings
 
@@ -120,6 +132,18 @@ When the final address works, set `seo.indexable` to `true` in `portal.json` if 
 - Files in `assets/` have unique names and are cached for a year. Fonts are cached for a week and badges for a day.
 
 `bun run preview` sends the same security headers, so the browser tests cover them.
+
+## Maintenance
+
+| Task                             | How                                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Publish a change                 | Merge a pull request into `main`; CI tests it, deploys it and runs the smoke test                                       |
+| Check a deployment               | The `production` and `smoke-test` jobs of the run on `main`, or `scripts/smoke-test.sh <address>` after `bun run build` |
+| Roll back                        | See [Rollback](#rollback)                                                                                               |
+| Stop new deployments             | `gh variable delete AZURE_DEPLOY_ENABLED`. The site stays online as it is                                               |
+| Rotate the token                 | `az staticwebapp secrets reset-api-key`, then run `connect-github.sh` again                                             |
+| Re-create or check the resources | Run `provision.sh` again with the same options. It only creates what is missing                                         |
+| Check costs                      | Azure portal → **Cost Management** for the resource group. The budget alert warns the owners                            |
 
 ## Rollback
 

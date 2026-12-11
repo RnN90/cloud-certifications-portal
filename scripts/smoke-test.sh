@@ -19,6 +19,13 @@ for attempt in $(seq 1 "${SMOKE_ATTEMPTS:-12}"); do
 done
 echo "✓ / serves this build"
 
+# curl already refused the address if its certificate were invalid or for another name.
+if [[ "$url" == https://* ]]; then
+  redirect="$(curl --silent --max-time 20 --output /dev/null --write-out '%{http_code} %{redirect_url}' "http://${url#https://}/")"
+  [[ "$redirect" =~ ^30[1278]\ https:// ]] || fail "HTTP does not redirect to HTTPS ($redirect)"
+  echo "✓ valid certificate, and HTTP redirects to HTTPS"
+fi
+
 for header in content-security-policy x-content-type-options strict-transport-security; do
   grep -qi "^$header:" "$tmp/headers" || fail "missing header $header"
 done

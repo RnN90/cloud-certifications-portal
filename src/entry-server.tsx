@@ -46,6 +46,10 @@ function renderHead({ title, description, social }: Page) {
   ];
   // The 404 page is never indexed, whatever the portal setting.
   if (!config.seo.indexable || !social) tags.push(meta("name", "robots", "noindex, nofollow"));
+  if (social && config.seo.url) {
+    tags.push(`<link rel="canonical" href="${escapeHtml(config.seo.url)}/" />`);
+    tags.push(meta("property", "og:url", `${config.seo.url}/`));
+  }
   if (social) {
     tags.push(
       meta("property", "og:title", title),

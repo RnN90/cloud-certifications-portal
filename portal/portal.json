@@ -9,6 +9,7 @@
   "seo": {
     "description": "Certificações de Renan Ortega: Microsoft, AWS, OCI e Google Cloud.",
     "socialDescription": "Credenciais técnicas Microsoft, AWS, OCI e GCP de Renan Ortega.",
-    "indexable": false
+    "indexable": false,
+    "url": "https://certifications.renanortega.com.br"
   }
 }
