@@ -1,5 +1,7 @@
 # Relatório de paridade
 
+> As seções de "Método" a "Capturas" registram a versão inicial do portal, no commit `5f7859e`. A seção [Refinamento 01](#refinamento-01-identidade-independente) descreve o que mudou depois, na homologação.
+
 Comparação entre o portal e a guia Certificações da referência (ADR-001), feita em 11/12/2026.
 
 ## Método
@@ -74,3 +76,19 @@ Referência à esquerda, portal à direita.
 
 ![Escuro](parity/mobile-390-dark.png)
 ![Claro](parity/mobile-390-light.png)
+
+## Refinamento 01: identidade independente
+
+Mudanças pedidas pelo proprietário na homologação, em 11/12/2026. São desvios intencionais da referência.
+
+| Removido                                                | Consequência no layout                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| Logotipo RNNCORP do cabeçalho                           | Links e botão de tema alinhados à direita; mesma altura       |
+| Identificador `/certificacoes`                          | O título sobe 28 px e ocupa o lugar do identificador          |
+| Rodapé inteiro (assinatura, GitHub, LinkedIn, Site e ©) | A página termina após o catálogo, com a margem já existente   |
+| –                                                       | A página 404 cabe na tela, sem rolagem causada pelo cabeçalho |
+
+O restante do catálogo não mudou:
+
+- **Contra a referência original:** as imagens em `tests/e2e/reference/` não foram alteradas. O teste recoloca o identificador só durante a comparação e exige igualdade total. Resultado: 0 pixels diferentes nos oito cenários.
+- **Baseline revisada:** `tests/e2e/baseline/` guarda a página inteira do portal, com cabeçalho e fundo, nos mesmos oito cenários e com tolerância zero.

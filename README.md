@@ -34,7 +34,7 @@ No navegador, o React assume o HTML existente. O JavaScript é necessário só p
 ```text
 public/            badges, fontes, ícone e licenças de terceiros
 scripts/           pré-renderização e testes em contêiner
-src/components/    cabeçalho, rodapé, estrutura da página e seção por fabricante
+src/components/    cabeçalho, estrutura da página e seção por fabricante
 src/data/          catálogo, manifesto dos badges e links
 src/hooks/         tema
 src/pages/         certificações e página 404
@@ -50,7 +50,10 @@ docs/              decisões, assets e relatório de paridade
 4. Ajuste as quantidades esperadas em `src/data/catalog.test.ts`.
 5. Rode `bun run check`.
 
-O teste de paridade compara a página com a referência original. Quando o catálogo mudar de propósito, atualize as imagens com `bun run test:e2e parity --update-snapshots` e revise o resultado.
+Dois testes comparam imagens, ambos com tolerância zero:
+
+- `baseline.spec.ts` protege o visual aprovado do portal. Depois de uma mudança aprovada, atualize com `bun run test:e2e baseline --update-snapshots` e revise as imagens.
+- `parity.spec.ts` compara o catálogo com a referência original, cujas imagens não devem ser regravadas. Quando o catálogo mudar de propósito, essa comparação deixa de valer e deve ser retirada no mesmo Pull Request.
 
 Cadastre apenas certificações reais, com o badge fornecido pelo emissor.
 

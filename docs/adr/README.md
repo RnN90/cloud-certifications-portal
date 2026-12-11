@@ -39,3 +39,11 @@ Aprovadas em 11/12/2026.
 **Consequência.** Três dependências de runtime, nenhum Node.js em produção e um script próprio de cerca de 25 linhas, coberto por testes sobre o HTML gerado.
 
 O TypeScript permanece na versão 5.9 porque o `typescript-eslint` usado aqui aceita apenas versões anteriores à 6.1. O `lucide-react` fica na mesma versão da referência para manter os ícones idênticos.
+
+## ADR-005: identidade independente
+
+**Decisão.** O portal não exibe o logotipo RNNCORP, o identificador `/certificacoes` nem rodapé.
+
+**Motivo.** Eram elementos do site pessoal, sem função em uma aplicação dedicada às certificações. Pedido do proprietário na homologação.
+
+**Consequência.** O visual deixa de ser idêntico à referência nesses três pontos. O catálogo continua comparado com ela, e uma baseline própria protege a página inteira.
