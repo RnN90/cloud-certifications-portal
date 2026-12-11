@@ -1,3 +1,4 @@
+import { ThemeToggle } from "../components/theme-toggle";
 import { VendorSection } from "../components/vendor-section";
 import { catalog } from "../data/catalog";
 
@@ -6,7 +7,12 @@ export function CertificationsPage() {
 
   return (
     <main className="relative z-10 mx-auto w-full max-w-6xl px-5 py-12 md:py-16">
-      <h1 className="font-display text-4xl font-bold tracking-tight md:text-6xl">Certificações</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="font-display text-4xl font-bold tracking-tight md:text-6xl">
+          Certificações
+        </h1>
+        <ThemeToggle />
+      </div>
       <p className="mt-4 max-w-2xl text-pretty text-muted-foreground md:text-lg">
         {total} credenciais em Microsoft, AWS, Oracle Cloud e Google Cloud.
       </p>

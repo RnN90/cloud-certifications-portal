@@ -14,15 +14,15 @@ const pages: Page[] = [
   {
     id: "home",
     file: "index.html",
-    title: "Cloud Certifications Portal — RNNCORP",
+    title: "Cloud Certifications Portal",
     description: "Certificações de Renan Ortega: Microsoft, AWS, OCI e Google Cloud.",
     social: true,
   },
   {
     id: "not-found",
     file: "404.html",
-    title: "Página não encontrada — RNNCORP",
-    description: "O endereço solicitado não está disponível no RNNCORP.",
+    title: "Página não encontrada — Cloud Certifications Portal",
+    description: "O endereço solicitado não existe no Cloud Certifications Portal.",
     social: false,
   },
 ];

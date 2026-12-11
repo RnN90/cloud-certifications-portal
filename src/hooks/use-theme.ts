@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "rnncorp-theme";
+const STORAGE_KEY = "certifications-portal-theme";
 
 // Storage access throws when the browser blocks site data; the theme then lasts for the visit only.
 function readTheme(): string | null {
