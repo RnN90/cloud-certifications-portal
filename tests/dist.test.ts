@@ -23,6 +23,14 @@ test("404.html is a separate prerendered page", () => {
   expect(read("404.html")).toContain("Página não encontrada</h1>");
 });
 
+test("pages keep the standalone identity", () => {
+  for (const page of [home, read("404.html")]) {
+    expect(page).not.toContain("<footer");
+    expect(page).not.toContain("RNNCORP Home");
+    expect(page).not.toContain("/certificacoes");
+  }
+});
+
 test("no prerender placeholder is left behind", () => {
   for (const page of [home, read("404.html")]) expect(page).not.toContain("<!--app-");
 });
