@@ -1,0 +1,104 @@
+@import "tailwindcss" source(none);
+@source "./";
+@import "./fonts.css";
+
+@theme inline {
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --shadow-console: 0 20px 60px -24px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+/* Dark is the default theme; the .light class on <html> switches palettes. */
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: oklch(0.145 0.035 255);
+  --foreground: oklch(0.93 0.018 240);
+  --primary: oklch(0.81 0.142 205);
+  --primary-foreground: oklch(0.145 0.035 255);
+  --muted-foreground: oklch(0.715 0.035 244);
+  --accent: oklch(0.74 0.145 162);
+  --border: oklch(0.93 0.018 240 / 10%);
+  --ring: oklch(0.81 0.142 205 / 55%);
+  --surface: oklch(0.185 0.036 253);
+}
+
+.light {
+  color-scheme: light;
+  --background: oklch(0.975 0.008 236);
+  --foreground: oklch(0.19 0.033 250);
+  --primary: oklch(0.46 0.095 205);
+  --primary-foreground: oklch(0.985 0.006 236);
+  --muted-foreground: oklch(0.46 0.035 244);
+  --accent: oklch(0.63 0.14 162);
+  --border: oklch(0.38 0.035 248 / 16%);
+  --ring: oklch(0.62 0.145 205 / 45%);
+  --surface: oklch(0.955 0.012 236);
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(24px, -18px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@utility animate-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
