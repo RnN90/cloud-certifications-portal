@@ -1,3 +1,0 @@
-# Portal awaiting explicit indexing approval. Not an access control.
-User-agent: *
-Disallow: /

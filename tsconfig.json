@@ -1,5 +1,5 @@
 {
-  "include": ["src", "tests", "*.config.ts"],
+  "include": ["src", "scripts", "tests", "*.config.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
@@ -17,6 +17,9 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true
+    "exactOptionalPropertyTypes": true,
+    "paths": {
+      "@portal/*": ["./portal/*"]
+    }
   }
 }

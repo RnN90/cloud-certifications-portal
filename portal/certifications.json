@@ -1,0 +1,245 @@
+{
+  "$schema": "../schemas/certifications.schema.json",
+  "certifications": [
+    {
+      "id": "microsoft-azure-solutions-architect-expert",
+      "name": "Azure Solutions Architect Expert",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-solutions-architect-expert.png"
+    },
+    {
+      "id": "microsoft-azure-administrator-associate",
+      "name": "Azure Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-administrator-associate.png"
+    },
+    {
+      "id": "microsoft-azure-developer-associate",
+      "name": "Azure Developer Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-developer-associate.png"
+    },
+    {
+      "id": "microsoft-azure-ai-fundamentals",
+      "name": "Azure AI Fundamentals",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-ai-fundamentals.png"
+    },
+    {
+      "id": "microsoft-azure-data-fundamentals",
+      "name": "Azure Data Fundamentals",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-data-fundamentals.png"
+    },
+    {
+      "id": "microsoft-azure-network-engineer-associate",
+      "name": "Azure Network Engineer Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-network-engineer-associate.png"
+    },
+    {
+      "id": "microsoft-azure-security-engineer-associate",
+      "name": "Azure Security Engineer Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-security-engineer-associate.png"
+    },
+    {
+      "id": "microsoft-azure-virtual-desktop-specialty",
+      "name": "Azure Virtual Desktop Specialty",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-virtual-desktop-specialty.png"
+    },
+    {
+      "id": "microsoft-azure-fundamentals",
+      "name": "Azure Fundamentals",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-azure-fundamentals.png"
+    },
+    {
+      "id": "microsoft-cloud-and-ai-security-engineer-associate",
+      "name": "Cloud and AI Security Engineer Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-cloud-and-ai-security-engineer-associate.png"
+    },
+    {
+      "id": "microsoft-cybersecurity-architect-expert",
+      "name": "Cybersecurity Architect Expert",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-cybersecurity-architect-expert.png"
+    },
+    {
+      "id": "microsoft-devops-engineer-expert",
+      "name": "DevOps Engineer Expert",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-devops-engineer-expert.png"
+    },
+    {
+      "id": "microsoft-identity-and-access-administrator-associate",
+      "name": "Identity and Access Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-identity-and-access-administrator-associate.png"
+    },
+    {
+      "id": "microsoft-information-protection-administrator-associate",
+      "name": "Information Protection Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-information-protection-administrator-associate.png"
+    },
+    {
+      "id": "microsoft-information-security-administrator-associate",
+      "name": "Information Security Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-information-security-administrator-associate.png"
+    },
+    {
+      "id": "microsoft-365-administrator-expert",
+      "name": "Microsoft 365 Administrator Expert",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-365-administrator-expert.png"
+    },
+    {
+      "id": "microsoft-365-security-administrator-associate",
+      "name": "Microsoft 365 Security Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-365-security-administrator-associate.png"
+    },
+    {
+      "id": "microsoft-365-fundamentals",
+      "name": "Microsoft 365 Fundamentals",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-365-fundamentals.png"
+    },
+    {
+      "id": "microsoft-mct-certified-trainer",
+      "name": "MCT: Microsoft Certified Trainer",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-mct-certified-trainer.webp"
+    },
+    {
+      "id": "microsoft-mcsa-windows-server-2012",
+      "name": "MCSA: Windows Server 2012",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-mcsa-windows-server-2012.png"
+    },
+    {
+      "id": "microsoft-mcsa-windows-server-2016",
+      "name": "MCSA: Windows Server 2016",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-mcsa-windows-server-2016.png"
+    },
+    {
+      "id": "microsoft-security-operations-analyst-associate",
+      "name": "Security Operations Analyst Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-security-operations-analyst-associate.png"
+    },
+    {
+      "id": "microsoft-teams-administrator-associate",
+      "name": "Teams Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-teams-administrator-associate.png"
+    },
+    {
+      "id": "microsoft-windows-server-hybrid-administrator-associate",
+      "name": "Windows Server Hybrid Administrator Associate",
+      "provider": "microsoft",
+      "badge": "microsoft/microsoft-windows-server-hybrid-administrator-associate.png"
+    },
+    {
+      "id": "aws-advanced-networking-specialty",
+      "name": "Advanced Networking – Specialty",
+      "provider": "aws",
+      "badge": "aws/aws-advanced-networking-specialty.png"
+    },
+    {
+      "id": "aws-ai-practitioner",
+      "name": "AI Practitioner",
+      "provider": "aws",
+      "badge": "aws/aws-ai-practitioner.png"
+    },
+    {
+      "id": "aws-cloud-practitioner",
+      "name": "Cloud Practitioner",
+      "provider": "aws",
+      "badge": "aws/aws-cloud-practitioner.png"
+    },
+    {
+      "id": "aws-data-engineer-associate",
+      "name": "Data Engineer – Associate",
+      "provider": "aws",
+      "badge": "aws/aws-data-engineer-associate.png"
+    },
+    {
+      "id": "aws-developer-associate",
+      "name": "Developer – Associate",
+      "provider": "aws",
+      "badge": "aws/aws-developer-associate.png"
+    },
+    {
+      "id": "aws-devops-engineer-professional",
+      "name": "DevOps Engineer – Professional",
+      "provider": "aws",
+      "badge": "aws/aws-devops-engineer-professional.png"
+    },
+    {
+      "id": "aws-generative-ai-developer-professional",
+      "name": "Generative AI Developer – Professional",
+      "provider": "aws",
+      "badge": "aws/aws-generative-ai-developer-professional.png"
+    },
+    {
+      "id": "aws-machine-learning-engineer-associate",
+      "name": "Machine Learning Engineer – Associate",
+      "provider": "aws",
+      "badge": "aws/aws-machine-learning-engineer-associate.png"
+    },
+    {
+      "id": "aws-security-specialty",
+      "name": "Security – Specialty",
+      "provider": "aws",
+      "badge": "aws/aws-security-specialty.png"
+    },
+    {
+      "id": "aws-cloudops-engineer-associate",
+      "name": "CloudOps Engineer – Associate",
+      "provider": "aws",
+      "badge": "aws/aws-cloudops-engineer-associate.png"
+    },
+    {
+      "id": "aws-solutions-architect-associate",
+      "name": "Solutions Architect – Associate",
+      "provider": "aws",
+      "badge": "aws/aws-solutions-architect-associate.png"
+    },
+    {
+      "id": "oci-architect-associate",
+      "name": "Architect Associate",
+      "provider": "oracle",
+      "badge": "oracle/oci-architect-associate.png"
+    },
+    {
+      "id": "oci-devops-professional",
+      "name": "DevOps Professional",
+      "provider": "oracle",
+      "badge": "oracle/oci-devops-professional.png"
+    },
+    {
+      "id": "oci-foundations-associate",
+      "name": "Foundations Associate",
+      "provider": "oracle",
+      "badge": "oracle/oci-foundations-associate.png"
+    },
+    {
+      "id": "oci-multicloud-architect-associate",
+      "name": "Multicloud Architect Associate",
+      "provider": "oracle",
+      "badge": "oracle/oci-multicloud-architect-associate.png"
+    },
+    {
+      "id": "gcp-associate-cloud-engineer",
+      "name": "Associate Cloud Engineer",
+      "provider": "google-cloud",
+      "badge": "google-cloud/gcp-associate-cloud-engineer.png"
+    }
+  ]
+}

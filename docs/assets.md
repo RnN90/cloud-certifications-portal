@@ -1,29 +1,49 @@
-# Origem e licença dos assets
+# Assets and licensing
 
-Todos os arquivos são servidos pelo próprio site.
+Every file is served by the portal itself.
 
-## Badges
+| What                                                                 | Who owns it                       | Terms                                                                               |
+| -------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
+| Source code and documentation                                        | Project author                    | No license chosen yet                                                               |
+| Images in `example/` and `tests/fixtures/`, and `public/favicon.svg` | Project author                    | Drawn for this project with no third-party marks; will follow the project's license |
+| Fonts in `public/fonts/`                                             | Their authors                     | SIL Open Font License 1.1, included next to the files                               |
+| React, Lucide and Tailwind CSS, in the site's files                  | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                               |
+| Badges in `portal/badges/`                                           | Microsoft, AWS, Oracle and Google | Trademarks of their issuers. **Not covered by any license of this project**         |
+| Provider and certification names                                     | Their issuers                     | Trademarks, used to identify the credentials                                        |
+| Data in `portal/`                                                    | Project author                    | Personal information about the author's credentials. Replace it in your copy        |
 
-Os 40 badges são, byte a byte, os usados pela referência (ADR-001). Nome original, tamanho e SHA-256 de cada um estão em [`badges.manifest.json`](../src/data/badges.manifest.json) e são verificados por teste.
+The project is not affiliated with or endorsed by any certification provider.
 
-| `source` no manifesto   | Quantidade | Origem                                                                                                                                |
-| ----------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `target-repository`     | 30         | Já existiam neste repositório; hash igual ao da referência                                                                            |
-| `reference-asset-store` | 10         | Baixados em 11/12/2026 do armazenamento de imagens usado pelo site de referência; tamanho igual ao registrado no código da referência |
+## Using certification badges
 
-Observações:
+Three uses may need different permissions:
 
-- **MCT:** a versão anterior deste repositório era um PNG de outra codificação da mesma arte. Vale o arquivo da referência, que é WebP, embora se chamasse `.png`. Aqui a extensão foi corrigida e o conteúdo não mudou.
-- **Oracle:** os quatro badges trazem metadados IPTC que indicam edição com IA. Comparados com os JPEGs originais da Oracle, têm o mesmo nome, nível e ano; as diferenças visíveis são o fundo transparente e a resolução maior. Foram mantidos por serem os da referência.
-- **Information Security Administrator:** a imagem tem 585×600 px e aparece levemente esticada, como na referência.
+1. **Showing a credential you earned** on your own portfolio. This is what badge programs are for, under each issuer's rules.
+2. **Keeping the image in a public repository**, where anyone can copy it.
+3. **Shipping the image in a reusable template**, for people who did not earn it.
 
-Os badges são marcas dos respectivos emissores (Microsoft, AWS, Oracle e Google), exibidos para identificar credenciais obtidas. Não são cobertos por licença deste repositório.
+What the issuers' public documents said on 2026-12-11. This is a summary, not legal advice:
 
-## Fontes
+| Issuer                                                                                    | Showing your own badge                                                                           | Passing it on to others                                                                                                       |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| [AWS](https://aws.amazon.com/certification/certification-agreement/)                      | Allowed to indicate your status, while the certification is valid and without changing the image | Not allowed: the license cannot be transferred or sublicensed                                                                 |
+| [Microsoft](https://learn.microsoft.com/credentials/support/credential-program-agreement) | You may disclose credentials you hold; no explicit rule for badge images was found               | Not granted: [brand assets](https://www.microsoft.com/legal/intellectualproperty/trademarks), badges included, need a license |
+| [Google Cloud](https://cloud.google.com/certification/terms)                              | Allowed to represent your own certification, following Google's brand guidelines                 | Not addressed in the terms                                                                                                    |
+| Oracle                                                                                    | Not confirmed: the official pages could not be read                                              | Not confirmed                                                                                                                 |
 
-Inter, JetBrains Mono e Space Grotesk, em subconjunto latino, sob a SIL Open Font License 1.1. As licenças acompanham os arquivos em `public/fonts/`.
+So this project treats the badges as material for use 1 only. Source archives exclude `portal/`, and the example uses images drawn for this project. Copying the repository itself still copies the author's badges: remove them as the [customization guide](customization.md) shows, and use only badges you earned, obtained from the issuer.
 
-## Ícones e bibliotecas
+## The author's badges
 
-- O ícone do site (`favicon.svg`) é um selo de certificação genérico, desenhado para este projeto nas cores do tema. Não usa marcas de terceiros.
-- React (MIT) e Lucide (ISC/MIT) são distribuídos no JavaScript do site. Os avisos estão em `public/third-party-licenses.txt`.
+The 40 badges are byte-for-byte the ones of the original site (ADR-001). `tests/original-catalog/badges.manifest.json` records the original name, size and SHA-256 of each, and a test checks them.
+
+| `source` in the manifest | Count | Origin                                                                                                   |
+| ------------------------ | ----- | -------------------------------------------------------------------------------------------------------- |
+| `target-repository`      | 30    | Already in this repository, with the same hash as the original                                           |
+| `reference-asset-store`  | 10    | Downloaded on 2026-12-11 from the original site's image store; size matches the one recorded in its code |
+
+Notes:
+
+- **Oracle, pending decision:** the four badges carry metadata indicating that they were edited with AI. Compared with Oracle's own images, they have the same name, level and year; the visible differences are the transparent background and the higher resolution. They stay until the owner decides on a replacement.
+- **Microsoft Certified Trainer:** the original file was a WebP named `.png`. Only the extension was corrected.
+- **Information Security Administrator:** the image is 585 × 600 pixels and looks slightly stretched, as on the original site.

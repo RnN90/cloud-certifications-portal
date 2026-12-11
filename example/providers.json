@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/providers.schema.json",
+  "providers": [
+    {
+      "id": "example-cloud",
+      "name": "Example Cloud"
+    },
+    {
+      "id": "example-security",
+      "name": "Example Security Institute"
+    },
+    {
+      "id": "example-data",
+      "name": "Example Data Guild"
+    }
+  ]
+}

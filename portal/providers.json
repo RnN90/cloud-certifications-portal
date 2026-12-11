@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/providers.schema.json",
+  "providers": [
+    {
+      "id": "microsoft",
+      "name": "Microsoft Certified"
+    },
+    {
+      "id": "aws",
+      "name": "AWS Certified"
+    },
+    {
+      "id": "oracle",
+      "name": "OCI Certified"
+    },
+    {
+      "id": "google-cloud",
+      "name": "GCP Certified"
+    }
+  ]
+}

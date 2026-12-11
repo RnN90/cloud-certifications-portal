@@ -1,0 +1,6 @@
+# Source archives (git archive, GitHub release downloads) carry only the reusable project,
+# without the author's certifications or third-party badges.
+/portal export-ignore
+/tests/original-catalog export-ignore
+/docs/parity export-ignore
+/docs/parity-report.md export-ignore

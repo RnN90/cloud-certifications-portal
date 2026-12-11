@@ -1,6 +1,7 @@
 {
   "name": "cloud-certifications-portal",
   "version": "1.0.0",
+  "description": "Static, reusable portfolio for professional certifications",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
@@ -9,17 +10,17 @@
   },
   "scripts": {
     "dev": "vite",
+    "validate": "bun scripts/validate.ts",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "bun test src",
-    "test:dist": "bun test ./tests/dist.test.ts",
+    "test": "bun run build && bun test tests",
     "test:e2e": "scripts/e2e.sh",
     "scan:secrets": "scripts/scan-secrets.sh",
-    "check": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run build && bun run test:dist"
+    "check": "bun run validate && bun run lint && bun run format:check && bun run typecheck && bun run test"
   },
   "trustedDependencies": [],
   "dependencies": {
@@ -36,6 +37,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "ajv": "8.20.0",
     "eslint": "9.39.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",

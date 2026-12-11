@@ -1,7 +1,7 @@
 // Compares the catalog with images recorded from the approved reference commit.
 // Those images are frozen evidence: see docs/parity-report.md before touching reference/.
 import { expect, test } from "@playwright/test";
-import { loadAllBadges, presetTheme, themes } from "./helpers";
+import { loadAllBadges, presetTheme, themes } from "../e2e/helpers";
 
 const recordingReference = !!process.env["PARITY_BASE_URL"];
 
@@ -11,6 +11,9 @@ const contentOnly = `
   header, .pointer-events-none.fixed { display: none !important; }
   main button { visibility: hidden !important; }
 `;
+
+// This spec injects the style above, which the site's CSP blocks. Every other spec keeps the CSP.
+test.use({ bypassCSP: true });
 
 for (const theme of themes) {
   test(`catalog matches the reference (${theme})`, async ({ page }, { project }) => {

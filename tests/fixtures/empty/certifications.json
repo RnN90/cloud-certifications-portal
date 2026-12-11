@@ -1,0 +1,4 @@
+{
+  "$schema": "../../../schemas/certifications.schema.json",
+  "certifications": []
+}

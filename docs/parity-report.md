@@ -1,4 +1,6 @@
-# Relatório de paridade
+# Parity report
+
+> Historical record, kept in its original language (Portuguese). It shows that the first version matched the original site to the pixel, and lists what was changed on purpose afterwards. The test images now live in `tests/original-catalog/`, and `parity.spec.ts` is now `parity.e2e.ts`.
 
 > As seções de "Método" a "Capturas" registram a versão inicial do portal, no commit `5f7859e`. As seções [Refinamento 01](#refinamento-01-identidade-independente) e [Refinamento 02](#refinamento-02-marca-e-layout) descrevem o que mudou depois, na homologação.
 
