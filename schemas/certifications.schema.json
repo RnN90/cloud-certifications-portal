@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Certification catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["certifications"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "certifications": {
+      "type": "array",
+      "description": "Within each provider, certifications appear in this order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "provider", "badge"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Stable identifier in lowercase-with-hyphens."
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Official certification name."
+          },
+          "provider": { "type": "string", "description": "An \"id\" from providers.json." },
+          "badge": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*\\.(png|webp|jpg|svg)$",
+            "description": "Path inside the badges folder, such as \"aws/cloud-practitioner.png\". Lowercase letters, digits and hyphens; png, webp, jpg or svg."
+          }
+        }
+      }
+    }
+  }
+}

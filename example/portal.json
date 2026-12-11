@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/portal.schema.json",
+  "title": "Example Certification Portfolio",
+  "owner": "Alex Example",
+  "heading": "Certifications",
+  "intro": "{count} sample credentials. This page uses demonstration data only.",
+  "language": "en",
+  "defaultTheme": "dark",
+  "seo": {
+    "description": "Demonstration of a static certification portfolio with fictional data.",
+    "indexable": false
+  }
+}

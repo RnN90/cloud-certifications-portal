@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .ssr/
+.fixtures-dist/
 test-results/
+.fixtures-tmp-*/
 playwright-report/
 *.log
 *.tsbuildinfo

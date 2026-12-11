@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/portal.schema.json",
+  "title": "Portail <test> & \"démo\"",
+  "owner": "Personne Exemple",
+  "heading": "CertificationsProfessionnellesProfessionnellesProfessionnelles",
+  "intro": "Total : {count}. Un texte volontairement long pour vérifier la mise en page. Un texte volontairement long pour vérifier la mise en page. Un texte volontairement long pour vérifier la mise en page. Un texte volontairement long pour vérifier la mise en page. Un texte volontairement long pour vérifier la mise en page. Un texte volontairement long pour vérifier la mise en page. ",
+  "language": "fr",
+  "defaultTheme": "light",
+  "seo": {
+    "description": "Cas limites",
+    "socialDescription": "Cas limites (réseaux)",
+    "indexable": true
+  },
+  "labels": {
+    "credentials": "certifications",
+    "badgeAlt": "Badge {provider} : {name}",
+    "emptyCatalog": "Aucune certification.",
+    "themeToggle": "Alterner entre les thèmes clair et sombre",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "notFoundCode": "Erreur 404",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Cette adresse n’existe pas dans {title}.",
+    "notFoundLink": "Voir les certifications"
+  }
+}

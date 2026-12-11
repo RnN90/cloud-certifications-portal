@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../schemas/certifications.schema.json",
+  "certifications": [
+    {
+      "id": "only-one",
+      "name": "CertificationExtraordinairementExtraordinairementExtraordinairementExtraordinairementExtraordinairement",
+      "provider": "custom-vendor",
+      "badge": "custom-vendor/only-one.svg"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { portal } from "../portal";
 
+const defaultTheme = portal.config.defaultTheme;
 const STORAGE_KEY = "certifications-portal-theme";
 
 // Storage access throws when the browser blocks site data; the theme then lasts for the visit only.
@@ -20,11 +22,11 @@ function saveTheme(theme: "light" | "dark") {
 }
 
 export function useTheme() {
-  // The prerendered HTML is always dark, so the saved theme is applied only after hydration.
-  const [isLight, setIsLight] = useState(false);
+  // The prerendered HTML uses the default theme, so the saved theme is applied only after hydration.
+  const [isLight, setIsLight] = useState(defaultTheme === "light");
 
   useEffect(() => {
-    const savedLight = readTheme() === "light";
+    const savedLight = (readTheme() ?? defaultTheme) === "light";
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only state, unknown at build time
     setIsLight(savedLight);
     document.documentElement.classList.toggle("light", savedLight);

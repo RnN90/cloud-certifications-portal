@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/portal.schema.json",
+  "title": "Cloud Certifications Portal",
+  "owner": "Renan Ortega",
+  "heading": "Certificações",
+  "intro": "{count} credenciais em Microsoft, AWS, Oracle Cloud e Google Cloud.",
+  "language": "pt-BR",
+  "defaultTheme": "dark",
+  "seo": {
+    "description": "Certificações de Renan Ortega: Microsoft, AWS, OCI e Google Cloud.",
+    "socialDescription": "Credenciais técnicas Microsoft, AWS, OCI e GCP de Renan Ortega.",
+    "indexable": false
+  }
+}

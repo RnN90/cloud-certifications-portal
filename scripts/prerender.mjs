@@ -1,7 +1,7 @@
 // Writes the rendered pages into the client build, so dist/ needs no server.
 import { readFile, rm, writeFile } from "node:fs/promises";
 
-const dist = new URL("../dist/", import.meta.url);
+const dist = new URL(`../${process.env["DIST_DIR"] ?? "dist"}/`, import.meta.url);
 const ssr = new URL("../.ssr/", import.meta.url);
 
 const { renderPages } = await import(new URL("entry-server.js", ssr).href);
@@ -12,8 +12,9 @@ function fill(html, marker, value) {
   return html.replace(marker, () => value);
 }
 
-for (const { id, file, head, html } of renderPages()) {
-  let page = fill(template, "<!--app-head-->", head);
+for (const { id, file, htmlAttributes, head, html } of renderPages()) {
+  let page = fill(template, '<html lang="en">', `<html ${htmlAttributes}>`);
+  page = fill(page, "<!--app-head-->", head);
   page = fill(page, '<div id="root">', `<div id="root" data-page="${id}">`);
   page = fill(page, "<!--app-html-->", html);
   await writeFile(new URL(file, dist), page);

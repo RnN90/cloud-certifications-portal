@@ -1,8 +1,9 @@
 dist
 .ssr
+.fixtures-dist
 .venv
 bun.lock
 playwright-report
 test-results
 public
-src/data/badges.manifest.json
+tests/original-catalog/badges.manifest.json

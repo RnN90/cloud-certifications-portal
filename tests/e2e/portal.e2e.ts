@@ -1,10 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { catalog } from "../../src/data/catalog";
+import { loadPortal } from "../load-portal";
 import { loadAllBadges, presetTheme, themes } from "./helpers";
 
-const names = catalog.flatMap((group) => group.certs.map((cert) => cert.name));
-const themeButton = { name: "Alternar entre tema claro e escuro" };
+const { config, labels, groups } = loadPortal();
+const names = groups.flatMap((group) => group.certifications.map((cert) => cert.name));
+const themeButton = { name: labels.themeToggle };
 
 test("renders every badge with external origins blocked", async ({ page, baseURL }) => {
   const problems: string[] = [];
@@ -55,17 +56,21 @@ test("toggles the theme by keyboard and remembers it", async ({ page }) => {
   await page.goto("/");
   const html = page.locator("html");
   const button = page.getByRole("button", themeButton);
-  await expect(html).not.toHaveClass(/light/);
+  const isLight = config.defaultTheme === "light";
+  const expectLight = async (light: boolean) => {
+    await expect(html).toHaveClass(light ? /light/ : /^(?!.*light)/);
+    await expect(button).toHaveAttribute("aria-pressed", String(light));
+  };
+  await expectLight(isLight);
 
   await button.press("Enter");
-  await expect(html).toHaveClass(/light/);
-  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expectLight(!isLight);
 
   await page.reload();
-  await expect(html).toHaveClass(/light/);
+  await expectLight(!isLight);
   await button.press("Enter");
   await page.reload();
-  await expect(html).not.toHaveClass(/light/);
+  await expectLight(isLight);
 });
 
 test("keeps working when the browser blocks storage", async ({ page }) => {
@@ -78,7 +83,9 @@ test("keeps working when the browser blocks storage", async ({ page }) => {
   });
   await page.goto("/");
   await page.getByRole("button", themeButton).click();
-  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect(page.locator("html")).toHaveClass(
+    config.defaultTheme === "light" ? /^(?!.*light)/ : /light/,
+  );
   await expect(page.locator("main li")).toHaveCount(names.length);
 });
 
@@ -96,7 +103,7 @@ test.describe("without JavaScript", () => {
   test("still shows the whole catalog", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("main li span")).toHaveText(names);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Certificações");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(config.heading);
   });
 });
 
@@ -106,7 +113,7 @@ for (const theme of themes) {
       await presetTheme(page, theme);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);
-      await expect(page.locator("html")).toHaveClass(theme === "light" ? /light/ : /^$/);
+      await expect(page.locator("html")).toHaveClass(theme === "light" ? /light/ : /^(?!.*light)/);
       await page.waitForTimeout(250);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map(({ id, nodes }) => [id, nodes.length])).toEqual([]);

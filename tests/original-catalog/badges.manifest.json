@@ -1,239 +1,239 @@
 {
-  "microsoft-azure-solutions-architect-expert.png": {
+  "microsoft/microsoft-azure-solutions-architect-expert.png": {
     "sha256": "77899ae096a1547d875f1a3d1822a0275bb5312c9ba9bb1a86d4281101c044e3",
     "bytes": 31395,
     "referenceFile": "Microsoft_Certified_-_Azure_Solutions_Architect_Expert.png",
     "source": "target-repository"
   },
-  "microsoft-azure-administrator-associate.png": {
+  "microsoft/microsoft-azure-administrator-associate.png": {
     "sha256": "e26b0ad1b41205805319203b401aef7044bcb04f2f2f565a57dd7c816055cca0",
     "bytes": 32176,
     "referenceFile": "Microsoft_Certified_-_Azure_Administrator_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-azure-developer-associate.png": {
+  "microsoft/microsoft-azure-developer-associate.png": {
     "sha256": "aecfa58d99fbdb8c2c1df836c7f5fb63e11602974f29e190d043ef8962622611",
     "bytes": 30209,
     "referenceFile": "Microsoft_Certified_-_Azure_Developer_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-azure-ai-fundamentals.png": {
+  "microsoft/microsoft-azure-ai-fundamentals.png": {
     "sha256": "3283e021f183a5aa9f0b7b80e7d19d55f05f0079e2b3909527a941fb3d1aa7f4",
     "bytes": 39531,
     "referenceFile": "Microsoft_Certified_-_Azure_AI_Fundamentals.png",
     "source": "target-repository"
   },
-  "microsoft-azure-data-fundamentals.png": {
+  "microsoft/microsoft-azure-data-fundamentals.png": {
     "sha256": "988f946ee582dd89a580ca5c62712148049013b817721d172403e8db3bc9e3b2",
     "bytes": 41144,
     "referenceFile": "Microsoft_Certified_-_Azure_Data_Fundamentals.png",
     "source": "target-repository"
   },
-  "microsoft-azure-network-engineer-associate.png": {
+  "microsoft/microsoft-azure-network-engineer-associate.png": {
     "sha256": "38ab008c788ed8c0209a111f384da3e3ed025dea9689534bbefdc034376cd106",
     "bytes": 42540,
     "referenceFile": "Microsoft_Certified_-_Azure_Network_Engineer_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-azure-security-engineer-associate.png": {
+  "microsoft/microsoft-azure-security-engineer-associate.png": {
     "sha256": "b8f801017b1a855bcab8dc70750aa8f9964f8359ce2dca09b76bd37a4e9e041c",
     "bytes": 32524,
     "referenceFile": "Microsoft_Certified_-_Azure_Security_Engineer_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-azure-virtual-desktop-specialty.png": {
+  "microsoft/microsoft-azure-virtual-desktop-specialty.png": {
     "sha256": "cb97a0b8f03e8afb60aff9e8fd80d03424a6c0d34d4b1dba605e8e33df4b0e28",
     "bytes": 29520,
     "referenceFile": "Microsoft_Certified_-_Azure_Virtual_Desktop_Specialty.png",
     "source": "target-repository"
   },
-  "microsoft-azure-fundamentals.png": {
+  "microsoft/microsoft-azure-fundamentals.png": {
     "sha256": "a3acf7eafb22d92521f4b38c6a34ea7d5514940ad1ee07f1459028cb327f1b40",
     "bytes": 28580,
     "referenceFile": "Microsoft_Certified_-_Azure_Fundamentals.png",
     "source": "target-repository"
   },
-  "microsoft-cloud-and-ai-security-engineer-associate.png": {
+  "microsoft/microsoft-cloud-and-ai-security-engineer-associate.png": {
     "sha256": "f7eb8e9f9c9f46ca83e8bf221f2a449a453ce5f1c607e17a6ae304d4e34baf15",
     "bytes": 175733,
     "referenceFile": "Cloud_and_AI_Security_Engineer_Associate.png",
     "source": "reference-asset-store"
   },
-  "microsoft-cybersecurity-architect-expert.png": {
+  "microsoft/microsoft-cybersecurity-architect-expert.png": {
     "sha256": "9ab82768dfd2630d4ecfd3aec3e5b4b336a70965b5145d0479d444e04a4ca6d5",
     "bytes": 31431,
     "referenceFile": "Microsoft_Certified_-_Cybersecurity_Architect_Expert.png",
     "source": "target-repository"
   },
-  "microsoft-devops-engineer-expert.png": {
+  "microsoft/microsoft-devops-engineer-expert.png": {
     "sha256": "5d748076f366465f0c1df3270b44716ae8667373f15da2b73021eebf058f93fa",
     "bytes": 29594,
     "referenceFile": "Microsoft_Certified_-_DevOps_Engineer_Expert.png",
     "source": "target-repository"
   },
-  "microsoft-identity-and-access-administrator-associate.png": {
+  "microsoft/microsoft-identity-and-access-administrator-associate.png": {
     "sha256": "e5d2ec385c5d0c7b72e827efac36c74ddf37c8dd281887c659a3da30c6701ef3",
     "bytes": 34504,
     "referenceFile": "Microsoft_Certified_-_Identity_and_Access_Administrator_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-information-protection-administrator-associate.png": {
+  "microsoft/microsoft-information-protection-administrator-associate.png": {
     "sha256": "a625c6a3276542ab8b9df9c00e9e963d14198ff7563caba930d3e33b7b035007",
     "bytes": 34396,
     "referenceFile": "Microsoft_Certified-_Information_Protection_Administrator_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-information-security-administrator-associate.png": {
+  "microsoft/microsoft-information-security-administrator-associate.png": {
     "sha256": "b1f8170d6da10fa0c98eadf5d9c7484421c3eaaeb9ea986980fbe6bd2a5fd472",
     "bytes": 40071,
     "referenceFile": "Information-Security-Administrator-Associate-Badge.png",
     "source": "reference-asset-store"
   },
-  "microsoft-365-administrator-expert.png": {
+  "microsoft/microsoft-365-administrator-expert.png": {
     "sha256": "ec29b2ecf30f1b9c8b1d16e34c21279ab1c7c4bc59231085e9a79f9d12db1b26",
     "bytes": 47062,
     "referenceFile": "Microsoft_365_Certified_-_Enterprise_Administrator_Expert.png",
     "source": "target-repository"
   },
-  "microsoft-365-security-administrator-associate.png": {
+  "microsoft/microsoft-365-security-administrator-associate.png": {
     "sha256": "2e1550f80f42f08ceec1a9857893363e1885a4c94f83f25326a0c3454960cd37",
     "bytes": 32023,
     "referenceFile": "Microsoft_365_Certified_-_Security_Administrator_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-365-fundamentals.png": {
+  "microsoft/microsoft-365-fundamentals.png": {
     "sha256": "f72293cd3632fe60fe2e2a49195984cc99c120773859657a3be8fe9913b4a95c",
     "bytes": 27158,
     "referenceFile": "Microsoft_365_Certified_-_Fundamentals.png",
     "source": "target-repository"
   },
-  "microsoft-mct-certified-trainer.webp": {
+  "microsoft/microsoft-mct-certified-trainer.webp": {
     "sha256": "920ed7165dc562f68e5bef6bc957cb2da4326d17b17119d27de7746c241a2017",
     "bytes": 257884,
     "referenceFile": "Microsoft_Certified_Trainer_MCT.png",
     "source": "reference-asset-store"
   },
-  "microsoft-mcsa-windows-server-2012.png": {
+  "microsoft/microsoft-mcsa-windows-server-2012.png": {
     "sha256": "1dda5fe0f283f616c5ee03b99093cf68fc8a29bb287e7a7c5a5f93c981685e21",
     "bytes": 73929,
     "referenceFile": "MCSA_-_Windows_Server_2012.png",
     "source": "target-repository"
   },
-  "microsoft-mcsa-windows-server-2016.png": {
+  "microsoft/microsoft-mcsa-windows-server-2016.png": {
     "sha256": "96201eb87ee184211a2f871affa4a0f066f350f26cb0f3395fa37f0ac96b4069",
     "bytes": 93318,
     "referenceFile": "MCSA_-_Windows_Server_2016.png",
     "source": "target-repository"
   },
-  "microsoft-security-operations-analyst-associate.png": {
+  "microsoft/microsoft-security-operations-analyst-associate.png": {
     "sha256": "ff5335180a245ab30a8306bdfbcf4fddca980041be9d95de6a730ea566c1d5ec",
     "bytes": 40873,
     "referenceFile": "Microsoft_Certified_-_Security_Operations_Analyst_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-teams-administrator-associate.png": {
+  "microsoft/microsoft-teams-administrator-associate.png": {
     "sha256": "3ca700568bd7186834748afa48a8416783e30ccc3e8f7e6cb06252e3c080b45b",
     "bytes": 36416,
     "referenceFile": "Microsoft_365_Certified_-_Teams_Administrator_Associate.png",
     "source": "target-repository"
   },
-  "microsoft-windows-server-hybrid-administrator-associate.png": {
+  "microsoft/microsoft-windows-server-hybrid-administrator-associate.png": {
     "sha256": "31505d9dbc30dd99388a65cd2e62c49beda92be971705e0a20958c92110dbe27",
     "bytes": 34512,
     "referenceFile": "Microsoft_Certified_-_Windows_Server_Hybrid_Administrator_Associate.png",
     "source": "target-repository"
   },
-  "aws-advanced-networking-specialty.png": {
+  "aws/aws-advanced-networking-specialty.png": {
     "sha256": "e4c754377b5afb5d8ce03b2124b63a6a06b147fd3cffb63508a03e1dd91dde4c",
     "bytes": 51273,
     "referenceFile": "AWS_Certified_Advanced_Networking_-_Specialty.png",
     "source": "target-repository"
   },
-  "aws-ai-practitioner.png": {
+  "aws/aws-ai-practitioner.png": {
     "sha256": "f79548586d54bfaa11a0dac383c2b5536720a2c81a84d71583b3943052c110c3",
     "bytes": 42966,
     "referenceFile": "AWS_Certified_AI_Practitioner.png",
     "source": "target-repository"
   },
-  "aws-cloud-practitioner.png": {
+  "aws/aws-cloud-practitioner.png": {
     "sha256": "8c6cdfe9afe44555826db3e62fa4ecf9062709b6fb342ad5f31e451185639cfe",
     "bytes": 44157,
     "referenceFile": "AWS_Certified_Cloud_Practitioner.png",
     "source": "target-repository"
   },
-  "aws-data-engineer-associate.png": {
+  "aws/aws-data-engineer-associate.png": {
     "sha256": "643639f69243646ee3d24a8b48c6738c47d7c0544ef93356c3ce8e42f0ecb832",
     "bytes": 57228,
     "referenceFile": "AWS_Certified_Data_Engineer_-_Associate.png",
     "source": "target-repository"
   },
-  "aws-developer-associate.png": {
+  "aws/aws-developer-associate.png": {
     "sha256": "7e582f3a65718fb2b7a27bf4c619d4cd396095de3966fce5068df17ef4285644",
     "bytes": 56888,
     "referenceFile": "AWS_Certified_Developer_-_Associate.png",
     "source": "reference-asset-store"
   },
-  "aws-devops-engineer-professional.png": {
+  "aws/aws-devops-engineer-professional.png": {
     "sha256": "b5dea19c816c24778984bae5abb9855d4b484f912288f8a7db3f97cc888aa567",
     "bytes": 45250,
     "referenceFile": "AWS_Certified_DevOps_Engineer_-_Professional.png",
     "source": "reference-asset-store"
   },
-  "aws-generative-ai-developer-professional.png": {
+  "aws/aws-generative-ai-developer-professional.png": {
     "sha256": "6257f4a00acf718b0f37c0b6a2d36ffd2277c54a7614eb1d932fcff76d62794c",
     "bytes": 49049,
     "referenceFile": "AWS_Certified_Generative_AI_Developer_-_Professional.png",
     "source": "target-repository"
   },
-  "aws-machine-learning-engineer-associate.png": {
+  "aws/aws-machine-learning-engineer-associate.png": {
     "sha256": "d9fd935d2253b67005067d08e548eb6b76ec0cf23c6db930eee2142d3ca59197",
     "bytes": 57661,
     "referenceFile": "AWS_Certified_Machine_Learning_Engineer_-_Associate.png",
     "source": "target-repository"
   },
-  "aws-security-specialty.png": {
+  "aws/aws-security-specialty.png": {
     "sha256": "09ab5c7879223230a3649af77af8857ade87cb5b6d892346ce9af49250eace92",
     "bytes": 44234,
     "referenceFile": "AWS_Certified_Security_-_Specialty.png",
     "source": "target-repository"
   },
-  "aws-cloudops-engineer-associate.png": {
+  "aws/aws-cloudops-engineer-associate.png": {
     "sha256": "fd2eb1ed8480295b9601c823eaf29798699afa6c73df515cb76fd23bc6aa71be",
     "bytes": 60225,
     "referenceFile": "AWS_Certified_CloudOps_Engineer_-_Associate.png",
     "source": "target-repository"
   },
-  "aws-solutions-architect-associate.png": {
+  "aws/aws-solutions-architect-associate.png": {
     "sha256": "4e5ef15fc39a973dfa116d2e88c72511a754c03437a8b39eff5905b6cb2c67c8",
     "bytes": 56356,
     "referenceFile": "AWS_Certified_Solutions_Architect_-_Associate.png",
     "source": "target-repository"
   },
-  "oci-architect-associate.png": {
+  "oracle/oci-architect-associate.png": {
     "sha256": "66045a40b9537cf00c9f5cf4fba90bf248d63faeff6e5a5cf05882a5f604d805",
     "bytes": 774486,
     "referenceFile": "oci-architect-transparent.png",
     "source": "reference-asset-store"
   },
-  "oci-devops-professional.png": {
+  "oracle/oci-devops-professional.png": {
     "sha256": "3ac455aa3e96a288089335f72b956341d49556cb702fff073f25835d759157ae",
     "bytes": 858840,
     "referenceFile": "oci-devops-transparent.png",
     "source": "reference-asset-store"
   },
-  "oci-foundations-associate.png": {
+  "oracle/oci-foundations-associate.png": {
     "sha256": "49ba49eca43900d55e423f424808667e2f3649355e1c4f1dfd7bba23125cb031",
     "bytes": 868966,
     "referenceFile": "oci-foundations-transparent.png",
     "source": "reference-asset-store"
   },
-  "oci-multicloud-architect-associate.png": {
+  "oracle/oci-multicloud-architect-associate.png": {
     "sha256": "e6398605d78e0aa87c981408a096053cdb9bc2aa41280e4b929b73efe048fa7c",
     "bytes": 785412,
     "referenceFile": "oci-multicloud-transparent.png",
     "source": "reference-asset-store"
   },
-  "gcp-associate-cloud-engineer.png": {
+  "google-cloud/gcp-associate-cloud-engineer.png": {
     "sha256": "de7c2bc1b48643da2d12dd98e2e053537b708f2afab3cce5657ded258ea318e0",
     "bytes": 46154,
     "referenceFile": "Associate_Cloud_Engineer_Certification.png",

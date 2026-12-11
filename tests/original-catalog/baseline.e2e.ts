@@ -1,7 +1,7 @@
-// Guards the approved look of the portal itself: full page, header and background included.
+// Guards the approved look of the portal itself: full page, background included.
 // After an approved visual change: bun run test:e2e baseline --update-snapshots
 import { expect, test } from "@playwright/test";
-import { loadAllBadges, presetTheme, themes } from "./helpers";
+import { loadAllBadges, presetTheme, themes } from "../e2e/helpers";
 
 for (const theme of themes) {
   test(`page matches the portal baseline (${theme})`, async ({ page }, { project }) => {

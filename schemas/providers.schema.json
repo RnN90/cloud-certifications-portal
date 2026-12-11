@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Certification providers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["providers"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "providers": {
+      "type": "array",
+      "description": "Sections appear in this order. Providers without certifications are not shown.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Stable identifier in lowercase-with-hyphens."
+          },
+          "name": { "type": "string", "pattern": "\\S", "description": "Section heading." }
+        }
+      }
+    }
+  }
+}

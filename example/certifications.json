@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/certifications.schema.json",
+  "certifications": [
+    {
+      "id": "example-cloud-foundations",
+      "name": "Sample Cloud Foundations",
+      "provider": "example-cloud",
+      "badge": "example-cloud/foundations.svg"
+    },
+    {
+      "id": "example-cloud-architect",
+      "name": "Sample Cloud Architect",
+      "provider": "example-cloud",
+      "badge": "example-cloud/architect.svg"
+    },
+    {
+      "id": "example-cloud-operations",
+      "name": "Sample Cloud Operations",
+      "provider": "example-cloud",
+      "badge": "example-cloud/operations.svg"
+    },
+    {
+      "id": "example-security-analyst",
+      "name": "Sample Security Analyst",
+      "provider": "example-security",
+      "badge": "example-security/analyst.svg"
+    },
+    {
+      "id": "example-security-engineer",
+      "name": "Sample Security Engineer",
+      "provider": "example-security",
+      "badge": "example-security/engineer.svg"
+    },
+    {
+      "id": "example-data-practitioner",
+      "name": "Sample Data Practitioner",
+      "provider": "example-data",
+      "badge": "example-data/practitioner.svg"
+    }
+  ]
+}
