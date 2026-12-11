@@ -1,0 +1,29 @@
+# Removes the Azure preview of a closed pull request. Off until previews are enabled.
+name: Preview cleanup
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  close:
+    if: >-
+      vars.AZURE_DEPLOY_ENABLED == 'true' &&
+      vars.AZURE_PREVIEW_ENABLED == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: azure-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    environment: preview
+    steps:
+      - uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          action: close
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          app_location: site
