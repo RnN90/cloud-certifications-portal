@@ -2,15 +2,15 @@
 
 Every file is served by the portal itself.
 
-| What                                                                 | Who owns it                       | Terms                                                                               |
-| -------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
-| Source code and documentation                                        | Project author                    | No license chosen yet                                                               |
-| Images in `example/` and `tests/fixtures/`, and `public/favicon.svg` | Project author                    | Drawn for this project with no third-party marks; will follow the project's license |
-| Fonts in `public/fonts/`                                             | Their authors                     | SIL Open Font License 1.1, included next to the files                               |
-| React, Lucide and Tailwind CSS, in the site's files                  | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                               |
-| Badges in `portal/badges/`                                           | Microsoft, AWS, Oracle and Google | Trademarks of their issuers. **Not covered by any license of this project**         |
-| Provider and certification names                                     | Their issuers                     | Trademarks, used to identify the credentials                                        |
-| Data in `portal/`                                                    | Project author                    | Personal information about the author's credentials. Replace it in your copy        |
+| What                                                                 | Who owns it                       | Terms                                                                        |
+| -------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
+| Source code and documentation                                        | Project author                    | MIT License, in `LICENSE`                                                    |
+| Images in `example/` and `tests/fixtures/`, and `public/favicon.svg` | Project author                    | MIT License. Drawn for this project, with no third-party marks               |
+| Fonts in `public/fonts/`                                             | Their authors                     | SIL Open Font License 1.1, included next to the files                        |
+| React, Lucide and Tailwind CSS, in the site's files                  | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                        |
+| Badges in `portal/badges/`                                           | Microsoft, AWS, Oracle and Google | Trademarks of their issuers. **Not covered by any license of this project**  |
+| Provider and certification names                                     | Their issuers                     | Trademarks, used to identify the credentials                                 |
+| Data in `portal/`                                                    | Project author                    | Personal information about the author's credentials. Replace it in your copy |
 
 The project is not affiliated with or endorsed by any certification provider.
 
@@ -32,6 +32,12 @@ What the issuers' public documents said on 2026-12-11. This is a summary, not le
 | Oracle                                                                                    | Not confirmed: the official pages could not be read                                              | Not confirmed                                                                                                                 |
 
 So this project treats the badges as material for use 1 only. Source archives exclude `portal/`, and the example uses images drawn for this project. Copying the repository itself still copies the author's badges: remove them as the [customization guide](customization.md) shows, and use only badges you earned, obtained from the issuer.
+
+The MIT License of this project does not change any of the above.
+
+## Limits of the reusable archive
+
+The source archive of a release (`git archive`) leaves out `portal/`, the tests of the original catalog and the parity images, as `.gitattributes` defines. The badges are still in the public repository, in forks and clones, and in the Git history. The archive only keeps them out of the reusable package. Separating the reusable engine from the personal catalog into different repositories is a possible future step.
 
 ## The author's badges
 

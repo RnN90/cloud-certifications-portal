@@ -1,6 +1,6 @@
 # Contributing
 
-Issues are welcome. The project has no license yet (see the [README](README.md#license)), so please open an issue before writing code: contributions can only be accepted once the license is defined.
+Issues and pull requests are welcome. Contributions are accepted under the [MIT License](LICENSE). For larger changes, open an issue first to agree on the approach.
 
 ## Making a change
 

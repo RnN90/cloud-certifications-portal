@@ -99,6 +99,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
-**This repository has no license yet**, so default copyright applies until the owner chooses one.
+The code and documentation are available under the [MIT License](LICENSE).
 
-Certification badges and provider names are trademarks of their issuers and will not be covered by the project's license. Fonts and libraries keep their own licenses. Details in [assets and licensing](docs/assets.md).
+The license does not cover the certification badges, provider names and logos, the author's certification data in `portal/`, or the fonts and libraries, which keep their own licenses. It grants no right to use or redistribute badges or trademarks. Details in [assets and licensing](docs/assets.md).

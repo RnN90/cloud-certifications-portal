@@ -2,6 +2,7 @@
   "name": "cloud-certifications-portal",
   "version": "1.0.0",
   "description": "Static, reusable portfolio for professional certifications",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
