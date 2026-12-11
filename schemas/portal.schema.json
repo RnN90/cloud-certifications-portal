@@ -45,6 +45,11 @@
           "type": "boolean",
           "default": false,
           "description": "Set to true to let search engines index the portal."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$",
+          "description": "Public HTTPS address of the portal, without a path, such as \"https://certifications.example.com\". Used for the canonical link, Open Graph and the production smoke test."
         }
       }
     },

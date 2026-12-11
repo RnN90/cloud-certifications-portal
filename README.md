@@ -6,7 +6,7 @@ A reusable, static portfolio for professional certifications. You describe your 
 | :---------------------------------------------------------: | :-----------------------------------------------------------: |
 | ![Example portal, dark theme](docs/images/example-dark.png) | ![Example portal, light theme](docs/images/example-light.png) |
 
-The screenshots show the [example portal](example), which uses fictional data. The `portal/` folder holds the certifications of the project's author.
+The screenshots show the [example portal](example), which uses fictional data. The `portal/` folder holds the certifications of the project's author, published at [certifications.renanortega.com.br](https://certifications.renanortega.com.br).
 
 ## Features
 
