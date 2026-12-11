@@ -1,57 +1,67 @@
-# Decisões de arquitetura
+# Architecture decisions
 
-Aprovadas em 11/12/2026.
+All dated 2026-12-11.
 
-## ADR-001: baseline de referência
+## ADR-001: reference baseline
 
-**Decisão.** A referência visual, funcional e de conteúdo é a guia Certificações do site pessoal, no commit `b664d048a0d6b5b6a4a43486e4fad92bb23d9df3` do repositório `renanortega-tech-hub`.
+**Decision.** The visual and content reference is the certifications page of the author's personal site, at commit `b664d048a0d6b5b6a4a43486e4fad92bb23d9df3` of its private repository.
 
-**Motivo.** Uma referência fixa permite medir a paridade. A versão publicada do site pode diferir desse commit e não prevalece sobre ele.
+**Reason.** A fixed reference makes parity measurable.
 
-**Consequência.** Mudanças posteriores no site pessoal não chegam aqui automaticamente.
+**Consequence.** Later changes to the personal site do not reach this project automatically.
 
-## ADR-002: escopo dos dados
+## ADR-002: data scope
 
-**Decisão.** O portal exibe nome, fabricante e badge. Não exibe datas, status, níveis, códigos nem links de verificação.
+**Decision.** The portal shows name, provider and badge. It does not show dates, status, levels, codes or verification links.
 
-**Motivo.** A guia de referência não mostra esses dados. Eles existiam só no catálogo antigo.
+**Reason.** The reference page does not show them. They only existed in the previous catalog, which remains in the Git history.
 
-**Consequência.** O catálogo é um arquivo TypeScript, com nome e badge juntos. Testes garantem quantidades, nomes únicos e integridade de cada imagem. O catálogo antigo continua no histórico Git.
+**Consequence.** Validation refuses extra fields. The catalog format was later changed by ADR-007.
 
-## ADR-003: fronteira entre repositório privado e público
+## ADR-003: private and public repositories
 
-**Decisão.** Só entram neste repositório os componentes, estilos, dados e assets necessários à guia Certificações.
+**Decision.** Only the components, styles, data and assets needed by the certifications page were brought here.
 
-**Motivo.** O repositório de referência é privado e este é público.
+**Reason.** The reference repository is private and this one is public.
 
-**Consequência.** Os arquivos foram selecionados um a um e o histórico privado não foi importado. Commits e arquivos passam por busca de segredos.
+**Consequence.** Files were selected one by one, without importing private history. Commits and files are scanned for secrets.
 
-## ADR-004: stack e geração estática
+## ADR-004: stack and static generation
 
-**Decisão.** React, TypeScript, Vite e Tailwind CSS, com HTML pré-renderizado no build por `react-dom/server`.
+**Decision.** React, TypeScript, Vite and Tailwind CSS, with HTML rendered during the build by `react-dom/server`.
 
-**Alternativas descartadas.**
+**Alternatives.** TanStack Start brings a server and router that a static page does not use. A browser-only application would deliver empty HTML to visitors without JavaScript. Astro, used by the first version of this repository, could not reuse the reference's React components directly.
 
-- TanStack Start: traz servidor, roteador e adaptadores que uma página estática não usa.
-- Aplicação só no navegador: entregaria um HTML vazio a quem não executa JavaScript.
-- Astro: impediria reaproveitar diretamente os componentes React da referência.
+**Consequence.** Three runtime dependencies, no Node.js in production, and a small prerender script covered by tests. TypeScript stays at 5.9 because the `typescript-eslint` version in use requires it to be below 6.1. `lucide-react` stays at the reference's version to keep icons identical.
 
-**Consequência.** Três dependências de runtime, nenhum Node.js em produção e um script próprio de cerca de 25 linhas, coberto por testes sobre o HTML gerado.
+## ADR-005: independent identity
 
-O TypeScript permanece na versão 5.9 porque o `typescript-eslint` usado aqui aceita apenas versões anteriores à 6.1. O `lucide-react` fica na mesma versão da referência para manter os ícones idênticos.
+**Decision.** The portal does not show the personal site's logo, path label or footer.
 
-## ADR-005: identidade independente
+**Reason.** They had no role in an application dedicated to certifications.
 
-**Decisão.** O portal não exibe o logotipo RNNCORP, o identificador `/certificacoes` nem rodapé.
+**Consequence.** The page differs from the reference in those points. The catalog is still compared with it, and a separate baseline protects the whole page.
 
-**Motivo.** Eram elementos do site pessoal, sem função em uma aplicação dedicada às certificações. Pedido do proprietário na homologação.
+## ADR-006: own name and no header
 
-**Consequência.** O visual deixa de ser idêntico à referência nesses três pontos. O catálogo continua comparado com ela, e uma baseline própria protege a página inteira.
+**Decision.** The application is called Cloud Certifications Portal. It has no header or social links, and the theme button sits beside the title.
 
-## ADR-006: marca própria e página sem cabeçalho
+**Reason.** The portal does not replicate the navigation of the personal site.
 
-**Decisão.** O nome da aplicação é Cloud Certifications Portal. Não há marca RNNCORP, links para GitHub e LinkedIn nem cabeçalho; o seletor de tema fica ao lado do título.
+**Consequence.** Tests prevent the former brand and external links from returning. The theme preference uses its own browser key.
 
-**Motivo.** O portal é dedicado às certificações e não replica a navegação do site pessoal. Pedido do proprietário na homologação.
+## ADR-007: content in JSON files
 
-**Consequência.** Um teste impede que a marca anterior volte ao build e outro impede links externos. A preferência de tema usa uma chave própria no navegador.
+**Decision.** Everything specific to one person is in `portal/`, as JSON files and images. JSON Schema describes the format, and Ajv checks it at build time.
+
+**Alternatives.** TypeScript files would need code changes to customize. YAML needs another parser. A validation library such as Zod would need an extra step to give editors a schema.
+
+**Consequence.** The portal can be customized without React. Ajv is a development dependency and does not reach the browser. Checks that a schema cannot express, such as references and badge content, are in `scripts/portal.ts`.
+
+## ADR-008: Azure Static Web Apps, deployed from the tested artifact
+
+**Decision.** Azure Static Web Apps is the documented platform. One workflow validates, stores `dist/` and deploys that same copy. Repository variables keep the deployment off by default.
+
+**Alternatives.** The workflow generated by Azure builds again, so it publishes files that were not tested. A separate workflow started by `workflow_run` would add privileged steps and checks on the source run without a benefit here.
+
+**Consequence.** No servers, containers or registries. Authentication uses the deployment token, for the reasons in the [deployment guide](../deployment-azure.md#how-the-token-is-protected).
