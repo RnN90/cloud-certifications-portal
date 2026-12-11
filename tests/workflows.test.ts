@@ -10,7 +10,7 @@ const jobs = workflows.flatMap((text) =>
     .split(/^(?= {2}[\w-]+:\n)/m)
     .filter((job) => job.trim() !== ""),
 );
-const deployJobs = jobs.filter((job) => job.includes("secrets."));
+const deployJobs = jobs.filter((job) => job.includes("${{ secrets."));
 
 test("no workflow gives untrusted code elevated privileges", () => {
   for (const text of workflows) {
