@@ -7,12 +7,31 @@ Every file is served by the portal itself.
 | Source code and documentation                                        | Project author                    | No license chosen yet                                                               |
 | Images in `example/` and `tests/fixtures/`, and `public/favicon.svg` | Project author                    | Drawn for this project with no third-party marks; will follow the project's license |
 | Fonts in `public/fonts/`                                             | Their authors                     | SIL Open Font License 1.1, included next to the files                               |
-| React and Lucide, in the site's JavaScript                           | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                               |
+| React, Lucide and Tailwind CSS, in the site's files                  | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                               |
 | Badges in `portal/badges/`                                           | Microsoft, AWS, Oracle and Google | Trademarks of their issuers. **Not covered by any license of this project**         |
 | Provider and certification names                                     | Their issuers                     | Trademarks, used to identify the credentials                                        |
 | Data in `portal/`                                                    | Project author                    | Personal information about the author's credentials. Replace it in your copy        |
 
-The project is not affiliated with or endorsed by any certification provider. Permission to redistribute the badges has not been confirmed with the issuers. If you reuse this project, remove them and use only badges you earned, following each issuer's rules.
+The project is not affiliated with or endorsed by any certification provider.
+
+## Using certification badges
+
+Three uses may need different permissions:
+
+1. **Showing a credential you earned** on your own portfolio. This is what badge programs are for, under each issuer's rules.
+2. **Keeping the image in a public repository**, where anyone can copy it.
+3. **Shipping the image in a reusable template**, for people who did not earn it.
+
+What the issuers' public documents said on 2026-12-11. This is a summary, not legal advice:
+
+| Issuer                                                                                    | Showing your own badge                                                                           | Passing it on to others                                                                                                       |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| [AWS](https://aws.amazon.com/certification/certification-agreement/)                      | Allowed to indicate your status, while the certification is valid and without changing the image | Not allowed: the license cannot be transferred or sublicensed                                                                 |
+| [Microsoft](https://learn.microsoft.com/credentials/support/credential-program-agreement) | You may disclose credentials you hold; no explicit rule for badge images was found               | Not granted: [brand assets](https://www.microsoft.com/legal/intellectualproperty/trademarks), badges included, need a license |
+| [Google Cloud](https://cloud.google.com/certification/terms)                              | Allowed to represent your own certification, following Google's brand guidelines                 | Not addressed in the terms                                                                                                    |
+| Oracle                                                                                    | Not confirmed: the official pages could not be read                                              | Not confirmed                                                                                                                 |
+
+So this project treats the badges as material for use 1 only. Source archives exclude `portal/`, and the example uses images drawn for this project. Copying the repository itself still copies the author's badges: remove them as the [customization guide](customization.md) shows, and use only badges you earned, obtained from the issuer.
 
 ## The author's badges
 

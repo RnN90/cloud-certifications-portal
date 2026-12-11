@@ -10,7 +10,7 @@ This guide takes a working portal to a public address. Nothing here is required 
 branch → pull request → CI → preview (optional) → review and merge → main → CI → production → smoke test
 ```
 
-The `quality` job in `.github/workflows/ci.yml` runs every check and stores `dist/`. The deploy jobs publish that stored copy without building again. They are skipped until you set the variables in [step 3](#3-enable-the-deployment).
+The `quality` job in `.github/workflows/ci.yml` runs every check and stores `dist/`. The deploy jobs publish that stored copy, identified by its id in the same run and checked by its digest, without building again. They are skipped until you set the variables in [step 3](#3-enable-the-deployment).
 
 ## Prerequisites
 
@@ -48,7 +48,7 @@ az staticwebapp secrets list --name my-portal --query properties.apiKey --output
 
 If the secret ends up empty, run `az staticwebapp secrets list` alone to see where your CLI version puts the token.
 
-Protecting `main` is also recommended: require a pull request and the `quality` check.
+Protecting `main` is also recommended: require a pull request and the `quality` check, and block force pushes and deletion. If you work alone, do not require approvals: GitHub does not let you approve your own pull request.
 
 ## 3. Enable the deployment
 
@@ -67,7 +67,7 @@ scripts/smoke-test.sh https://your-address.azurestaticapps.net
 
 ## Previews
 
-With a preview, each pull request gets its own temporary address. To turn it on, repeat the secret command with `--env preview` and create the variable `AZURE_PREVIEW_ENABLED` with the value `true`. The preview is updated on each commit, after CI passes, and removed when the pull request closes.
+Previews are optional, and the recommendation is to start without them. With a preview, each pull request gets its own temporary address. To turn it on, repeat the secret command with `--env preview` and create the variable `AZURE_PREVIEW_ENABLED` with the value `true`. The preview is updated on each commit, after CI passes, and removed when the pull request closes.
 
 Before enabling it, consider:
 

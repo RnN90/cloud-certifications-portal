@@ -4,12 +4,12 @@ Everything about a portal is in one folder, `portal/`. You never need to edit `s
 
 ## First portal, step by step
 
-1. Copy this repository with a fork or a clone.
+1. Copy this repository with a fork, a clone or a release's source archive.
 2. Run `bun install --frozen-lockfile`.
 3. Replace the author's content:
 
    ```bash
-   rm -r portal tests/original-catalog
+   rm -rf portal tests/original-catalog
    cp -r example portal
    ```
 

@@ -33,8 +33,10 @@ To see the example instead: `PORTAL_DIR=example bun run dev`.
 
 ## Make it yours
 
+Use a clone, a fork or the source archive of a [release](https://github.com/RnN90/cloud-certifications-portal/releases), when there is one. The archive leaves out the author's certifications and badges.
+
 ```bash
-rm -r portal tests/original-catalog   # the author's content and the tests tied to it
+rm -rf portal tests/original-catalog  # the author's content and the tests tied to it
 cp -r example portal                  # start from the example
 bun run validate
 ```
