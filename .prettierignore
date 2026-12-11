@@ -1,0 +1,8 @@
+dist
+.ssr
+.venv
+bun.lock
+playwright-report
+test-results
+public
+src/data/badges.manifest.json

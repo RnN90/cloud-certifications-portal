@@ -1,17 +1,19 @@
-node_modules
-dist
-.DS_Store
+node_modules/
+dist/
+.ssr/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
 
+# Local planning state (GSD)
+.planning/
+
+# Local environments and credentials never belong in this repository
 .env
 .env.*
-!.env.example
+.venv/
 
-coverage
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-.idea
-.vscode
+.DS_Store
+.idea/
+.vscode/
