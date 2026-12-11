@@ -1,0 +1,4 @@
+[install]
+exact = true
+# Supply-chain guard: skip versions published less than a day ago.
+minimumReleaseAge = 86400

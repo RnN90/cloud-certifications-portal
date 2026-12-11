@@ -6,6 +6,9 @@ playwright-report/
 *.log
 *.tsbuildinfo
 
+# Local planning state (GSD)
+.planning/
+
 # Local environments and credentials never belong in this repository
 .env
 .env.*
