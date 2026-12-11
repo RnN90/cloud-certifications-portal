@@ -14,47 +14,57 @@ The `quality` job in `.github/workflows/ci.yml` runs every check and stores `dis
 
 ## Prerequisites
 
-- An Azure subscription where you can create resources.
+- An Azure subscription that allows production use, where you can create resources. Dev/test offers, such as Visual Studio subscription credits, are for development and testing only, and the script refuses them.
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), signed in with `az login`.
-- Administrator access to your GitHub repository.
+- [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, with administrator access to your repository.
 
-Names such as `my-portal` below are placeholders.
+Names below are examples. Use your own.
 
-## 1. Create the resource
+## 1. Create the resources
 
 ```bash
-az group create --name my-portal-rg --location westeurope
-az staticwebapp create --name my-portal --resource-group my-portal-rg \
-  --location westeurope --sku Free --tags project=certifications-portal environment=production
+infra/azure/provision.sh \
+  --subscription <subscription-id> \
+  --location eastus2 \
+  --resource-group rg-my-portal-prd \
+  --name swa-my-portal-prd \
+  --tag project=my-portal --tag environment=production \
+  --budget-usd 1
 ```
 
-If Azure does not offer Static Web Apps in the region you chose, the command fails; pick another one from the [product availability page](https://azure.microsoft.com/explore/global-infrastructure/products-by-region/).
+The script:
 
-Do not connect the resource to GitHub in the Azure portal. That would add a second workflow that bypasses the checks.
+- refuses dev/test subscriptions, regions without Static Web Apps, and existing apps that are not Free, are in another region or are linked to a repository;
+- creates only what is missing, and never deletes anything;
+- creates the app without a repository link, so Azure adds no workflow of its own;
+- turns off preview environments in Azure;
+- with `--budget-usd`, creates a monthly cost alert for the resource group, sent to its owners. It is an alert, not a spending limit. On the Free plan the expected cost is zero.
+
+Running it again only checks that everything is still in place. It prints the address of the app, ending in `azurestaticapps.net`.
 
 ## 2. Configure GitHub
 
-In **Settings → Environments**:
-
-1. Create `production`. Under **Deployment branches and tags**, allow only `main`. Add yourself under **Required reviewers** if you want to approve each deployment.
-2. Create `preview` only if you want [previews](#previews).
-
-Then store the deployment token in the environment. This command sends it straight to GitHub, without showing it:
-
 ```bash
-az staticwebapp secrets list --name my-portal --query properties.apiKey --output tsv |
-  gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN --env production
+infra/azure/connect-github.sh \
+  --subscription <subscription-id> \
+  --resource-group rg-my-portal-prd \
+  --name swa-my-portal-prd \
+  --repo <owner>/<repository>
 ```
 
-If the secret ends up empty, run `az staticwebapp secrets list` alone to see where your CLI version puts the token.
+The script creates the `production` environment, allows deployments only from `main`, and stores the deployment token as the environment secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The token goes from Azure to GitHub in memory: it is not printed or saved to a file.
 
-Protecting `main` is also recommended: require a pull request and the `quality` check, and block force pushes and deletion. If you work alone, do not require approvals: GitHub does not let you approve your own pull request.
+The environment has no required reviewers. Approving and merging the pull request is the human approval, and the deployment then runs on its own. If you want to approve each deployment too, add yourself as a reviewer in **Settings → Environments → production**, and leave **Prevent self-review** off so that you can approve your own deployments.
+
+Protecting `main` is also recommended: require a pull request, the `quality` check and resolved conversations, and block force pushes and deletion. If you work alone, do not require approvals: GitHub does not let you approve your own pull request.
 
 ## 3. Enable the deployment
 
-In **Settings → Secrets and variables → Actions → Variables**, create the repository variable `AZURE_DEPLOY_ENABLED` with the value `true`.
+```bash
+gh variable set AZURE_DEPLOY_ENABLED --body true --repo <owner>/<repository>
+```
 
-The next merge into `main` publishes the portal. The address appears in the `production` job. To stop deploying, delete the variable.
+The next merge into `main` publishes the portal: CI runs every check, and the `production` job publishes the files those checks approved. To stop deploying, delete the variable.
 
 ## 4. Check the result
 
@@ -67,7 +77,7 @@ scripts/smoke-test.sh https://your-address.azurestaticapps.net
 
 ## Previews
 
-Previews are optional, and the recommendation is to start without them. With a preview, each pull request gets its own temporary address. To turn it on, repeat the secret command with `--env preview` and create the variable `AZURE_PREVIEW_ENABLED` with the value `true`. The preview is updated on each commit, after CI passes, and removed when the pull request closes.
+Previews are optional, and the recommendation is to start without them. With a preview, each pull request gets its own temporary address. To turn them on, enable preview environments on the app in the Azure portal, run `connect-github.sh` again with `--environment preview` and `--branch` set to the branches allowed to preview, and create the variable `AZURE_PREVIEW_ENABLED` with the value `true`. The preview is updated on each commit, after CI passes, and removed when the pull request closes.
 
 Before enabling it, consider:
 
@@ -88,10 +98,10 @@ Microsoft offers two ways to authenticate: a deployment token, which its documen
 The token only gives access to this one Static Web App. Replace it if it may have leaked, and periodically:
 
 ```bash
-az staticwebapp secrets reset-api-key --name my-portal
+az staticwebapp secrets reset-api-key --name swa-my-portal-prd --resource-group rg-my-portal-prd
 ```
 
-Then run the command from step 2 again for each environment.
+Then run `connect-github.sh` again for each environment.
 
 ## Custom domain and HTTPS
 
@@ -132,7 +142,7 @@ It goes through the same checks and deploys when merged. Re-running an old workf
 | Custom domains          | 2         | 5 or more                                                                                        |
 | Service level agreement | No        | Yes                                                                                              |
 
-Checked in December 2026 against the [plans](https://learn.microsoft.com/azure/static-web-apps/plans) and [quotas](https://learn.microsoft.com/azure/static-web-apps/quotas) pages. The Free plan is enough for a personal portfolio. Above its limits, Azure stops serving the site instead of charging you.
+Checked in December 2026 against the [plans](https://learn.microsoft.com/azure/static-web-apps/plans) and [quotas](https://learn.microsoft.com/azure/static-web-apps/quotas) pages. The Free plan is enough for a personal portfolio. Above its limits, Azure stops serving the site instead of charging you. The optional budget alert warns the owners if any cost appears, for example after a change of plan.
 
 For a single resource, the commands above are simpler than infrastructure as code. If you already use Terraform, the resource is [`azurerm_static_web_app`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/static_web_app). Its state contains the deployment token, so store the state securely.
 
@@ -140,6 +150,7 @@ For a single resource, the commands above are simpler than infrastructure as cod
 
 | Symptom                                                 | Likely cause                                                                                                                                                               |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provision.sh` refuses an existing resource             | It is in another region, on another plan or linked to a repository. Fix it by hand or choose other names                                                                   |
 | Deploy jobs are skipped                                 | `AZURE_DEPLOY_ENABLED` is not exactly `true`, or the run is not from `main`                                                                                                |
 | Deploy waits                                            | An environment reviewer has to approve it                                                                                                                                  |
 | Deploy rejects the token                                | Secret missing from that environment, token reset, or the resource uses GitHub instead of a deployment token under **Settings → Configuration → Deployment configuration** |

@@ -83,7 +83,7 @@ React 19, TypeScript, Vite and Tailwind CSS 4. The build renders the pages to HT
 
 GitHub Actions validates every pull request: dependency audit, secret scan, portal files, lint, types, tests, build, accessibility and visual comparison.
 
-Azure Static Web Apps is the documented way to publish. The workflow deploys the same files the tests approved, but **it does nothing until you create the Azure resource and enable it**. Follow the [deployment guide](docs/deployment-azure.md), which also covers previews, custom domains, rollback and cost.
+Azure Static Web Apps is the documented way to publish. The workflow deploys the same files the tests approved, but **it does nothing until you create the Azure resource and enable it**. Two scripts in `infra/azure/` create the resources and connect them to GitHub. Follow the [deployment guide](docs/deployment-azure.md), which also covers previews, custom domains, rollback and cost.
 
 ## Limitations
 
@@ -101,4 +101,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 The code and documentation are available under the [MIT License](LICENSE).
 
-The license does not cover the certification badges, provider names and logos, the author's certification data in `portal/`, or the fonts and libraries, which keep their own licenses. It grants no right to use or redistribute badges or trademarks. Details in [assets and licensing](docs/assets.md).
+The license does not cover the certification badges, provider names and logos, the author's certification data in `portal/`, or the fonts and libraries, which keep their own licenses. It grants no right to use or redistribute badges or trademarks. See [NOTICE.md](NOTICE.md) for the full scope and [assets and licensing](docs/assets.md) for details.

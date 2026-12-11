@@ -11,6 +11,7 @@
 | Engine           | `src/`                            | The look or behavior change |
 | Build            | `vite.config.ts`, `scripts/`      | The output changes          |
 | Hosting settings | `public/staticwebapp.config.json` | Headers or caching change   |
+| Azure setup      | `infra/azure/`                    | Hosting resources change    |
 
 `src/` contains no names, providers or page texts of a specific person. It reads the content through `src/portal/`, which combines the three JSON files and the interface texts.
 

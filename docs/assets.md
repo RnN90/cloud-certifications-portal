@@ -1,10 +1,10 @@
 # Assets and licensing
 
-Every file is served by the portal itself.
+Every file is served by the portal itself. [NOTICE.md](../NOTICE.md) defines which of them the MIT License covers.
 
 | What                                                                 | Who owns it                       | Terms                                                                        |
 | -------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
-| Source code and documentation                                        | Project author                    | MIT License, in `LICENSE`                                                    |
+| Source code and documentation                                        | Project author                    | MIT License, in `LICENSE`, with the scope in `NOTICE.md`                     |
 | Images in `example/` and `tests/fixtures/`, and `public/favicon.svg` | Project author                    | MIT License. Drawn for this project, with no third-party marks               |
 | Fonts in `public/fonts/`                                             | Their authors                     | SIL Open Font License 1.1, included next to the files                        |
 | React, Lucide and Tailwind CSS, in the site's files                  | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                        |
