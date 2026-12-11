@@ -34,8 +34,8 @@ No navegador, o React assume o HTML existente. O JavaScript é necessário só p
 ```text
 public/            badges, fontes, ícone e licenças de terceiros
 scripts/           pré-renderização e testes em contêiner
-src/components/    cabeçalho, estrutura da página e seção por fabricante
-src/data/          catálogo, manifesto dos badges e links
+src/components/    estrutura da página, seletor de tema e seção por fabricante
+src/data/          catálogo e manifesto dos badges
 src/hooks/         tema
 src/pages/         certificações e página 404
 tests/             verificação do build e testes de navegador

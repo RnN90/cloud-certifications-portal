@@ -25,5 +25,5 @@ Inter, JetBrains Mono e Space Grotesk, em subconjunto latino, sob a SIL Open Fon
 
 ## Ícones e bibliotecas
 
-- O ícone do site (`favicon.svg`) foi criado para este projeto, a partir do "C" da marca RNNCORP.
+- O ícone do site (`favicon.svg`) é um selo de certificação genérico, desenhado para este projeto nas cores do tema. Não usa marcas de terceiros.
 - React (MIT) e Lucide (ISC/MIT) são distribuídos no JavaScript do site. Os avisos estão em `public/third-party-licenses.txt`.

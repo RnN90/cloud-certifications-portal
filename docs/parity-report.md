@@ -1,6 +1,6 @@
 # Relatório de paridade
 
-> As seções de "Método" a "Capturas" registram a versão inicial do portal, no commit `5f7859e`. A seção [Refinamento 01](#refinamento-01-identidade-independente) descreve o que mudou depois, na homologação.
+> As seções de "Método" a "Capturas" registram a versão inicial do portal, no commit `5f7859e`. As seções [Refinamento 01](#refinamento-01-identidade-independente) e [Refinamento 02](#refinamento-02-marca-e-layout) descrevem o que mudou depois, na homologação.
 
 Comparação entre o portal e a guia Certificações da referência (ADR-001), feita em 11/12/2026.
 
@@ -92,3 +92,17 @@ O restante do catálogo não mudou:
 
 - **Contra a referência original:** as imagens em `tests/e2e/reference/` não foram alteradas. O teste recoloca o identificador só durante a comparação e exige igualdade total. Resultado: 0 pixels diferentes nos oito cenários.
 - **Baseline revisada:** `tests/e2e/baseline/` guarda a página inteira do portal, com cabeçalho e fundo, nos mesmos oito cenários e com tolerância zero.
+
+## Refinamento 02: marca e layout
+
+Segunda rodada pedida pelo proprietário, em 11/12/2026. Também são desvios intencionais.
+
+| Mudança                                      | Resultado                                                             |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| Marca RNNCORP removida de textos e metadados | O nome é "Cloud Certifications Portal"                                |
+| Novo ícone                                   | Selo de certificação genérico                                         |
+| GitHub e LinkedIn removidos                  | A página inicial não tem links externos                               |
+| Cabeçalho removido                           | O seletor de tema fica na linha do título, à direita                  |
+| Página 404 revisada                          | Texto próprio do portal, seletor de tema e link para as certificações |
+
+O catálogo continua com 0 pixels diferentes da referência original nos oito cenários. Além do identificador do Refinamento 01, a comparação oculta o seletor de tema, que antes ficava fora dessa área. A baseline do portal foi regravada com o novo layout, ainda com tolerância zero.

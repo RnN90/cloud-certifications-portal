@@ -47,3 +47,11 @@ O TypeScript permanece na versão 5.9 porque o `typescript-eslint` usado aqui ac
 **Motivo.** Eram elementos do site pessoal, sem função em uma aplicação dedicada às certificações. Pedido do proprietário na homologação.
 
 **Consequência.** O visual deixa de ser idêntico à referência nesses três pontos. O catálogo continua comparado com ela, e uma baseline própria protege a página inteira.
+
+## ADR-006: marca própria e página sem cabeçalho
+
+**Decisão.** O nome da aplicação é Cloud Certifications Portal. Não há marca RNNCORP, links para GitHub e LinkedIn nem cabeçalho; o seletor de tema fica ao lado do título.
+
+**Motivo.** O portal é dedicado às certificações e não replica a navegação do site pessoal. Pedido do proprietário na homologação.
+
+**Consequência.** Um teste impede que a marca anterior volte ao build e outro impede links externos. A preferência de tema usa uma chave própria no navegador.
