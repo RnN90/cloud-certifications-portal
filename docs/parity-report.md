@@ -1,0 +1,76 @@
+# Relatório de paridade
+
+Comparação entre o portal e a guia Certificações da referência (ADR-001), feita em 11/12/2026.
+
+## Método
+
+A referência foi compilada a partir do commit aprovado, em uma cópia isolada. Os dois sites foram abertos no mesmo Chromium (Playwright 1.64.1), nas mesmas resoluções, com animações reduzidas e todos os badges carregados.
+
+As imagens em `tests/e2e/reference/` foram gravadas **da referência**, não do portal. O teste `parity.spec.ts` compara o portal com elas usando tolerância zero de pixels e de cor. Para isolar o catálogo, oculta o cabeçalho e o brilho de fundo, que mudam de posição porque o cabeçalho do portal é mais baixo.
+
+Para regravar, com a referência rodando localmente:
+
+```bash
+PARITY_BASE_URL=http://127.0.0.1:4173 PARITY_PATH=/certificacoes \
+  bun run test:e2e parity --update-snapshots
+```
+
+## Resultado
+
+| Resolução   | Tema escuro         | Tema claro          |
+| ----------- | ------------------- | ------------------- |
+| 1920 × 1080 | 0 pixels diferentes | 0 pixels diferentes |
+| 1440 × 900  | 0 pixels diferentes | 0 pixels diferentes |
+| 768 × 1024  | 0 pixels diferentes | 0 pixels diferentes |
+| 390 × 844   | 0 pixels diferentes | 0 pixels diferentes |
+
+Também foram iguais nos oito cenários:
+
+- texto, ordem e descrições alternativas das 40 certificações;
+- posição e tamanho de títulos, cards, badges e itens do rodapé;
+- estilos computados de título, textos, cards, cabeçalho, rodapé e botão de tema.
+
+No tema escuro, em 1440 px, os estados normal, hover e foco do botão de tema e do link do GitHub são iguais, assim como a animação do fundo.
+
+Controle: alterar a luminosidade do fundo dos cards de 0,185 para 0,190 faz o teste falhar.
+
+## Diferenças intencionais
+
+| Diferença                                                | Motivo                                            |
+| -------------------------------------------------------- | ------------------------------------------------- |
+| Sem menu global                                          | O portal tem uma única página                     |
+| Sem campo de busca                                       | Pesquisava o blog, não as certificações           |
+| Cabeçalho mais baixo (57 px, contra 59 a 87,5 px)        | Consequência dos dois itens acima                 |
+| Link "Blog" do rodapé virou "Site"                       | Aponta para o site pessoal                        |
+| Título da página "Cloud Certifications Portal — RNNCORP" | Identidade própria                                |
+| Ícone do site próprio                                    | O da referência era a marca da plataforma Lovable |
+| Página 404 gerada como arquivo estático                  | Não há servidor                                   |
+| Sem tela de erro de runtime                              | Não há carregamento de dados que possa falhar     |
+| Badges e fontes locais                                   | Independência de serviços externos                |
+| Tema funciona com armazenamento bloqueado                | Evita que a página quebre nesse caso              |
+
+Regressões conhecidas: nenhuma.
+
+## Capturas
+
+Referência à esquerda, portal à direita.
+
+### 1920 × 1080
+
+![Escuro](parity/desktop-1920-dark.png)
+![Claro](parity/desktop-1920-light.png)
+
+### 1440 × 900
+
+![Escuro](parity/desktop-1440-dark.png)
+![Claro](parity/desktop-1440-light.png)
+
+### 768 × 1024
+
+![Escuro](parity/tablet-768-dark.png)
+![Claro](parity/tablet-768-light.png)
+
+### 390 × 844
+
+![Escuro](parity/mobile-390-dark.png)
+![Claro](parity/mobile-390-light.png)
