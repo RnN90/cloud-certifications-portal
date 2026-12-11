@@ -10,7 +10,7 @@ export default defineConfig({
   // One browser at a time: the suite takes about a minute and must not exhaust small hosts.
   workers: 1,
   reporter: [["list"], ["html", { open: "never" }]],
-  snapshotPathTemplate: "{testDir}/reference/{projectName}-{arg}{ext}",
+  snapshotPathTemplate: "{testDir}/{arg}{ext}",
   use: {
     baseURL: externalServer ?? `http://127.0.0.1:${port}`,
     locale: "pt-BR",
