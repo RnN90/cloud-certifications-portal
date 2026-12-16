@@ -159,6 +159,11 @@ jobs:
         with:
           artifact-ids: ${{ needs.quality.outputs.artifact-id }}
           path: dist
-      - run: scripts/smoke-test.sh "$URL"
+      - name: Smoke test the Azure address
+        run: scripts/smoke-test.sh "$URL"
         env:
           URL: ${{ needs.production.outputs.url }}
+      - name: Smoke test the portal's own address, from seo.url in portal.json
+        run: |
+          url="$(node -p 'require("./portal/portal.json").seo.url ?? ""')"
+          if [ -n "$url" ]; then scripts/smoke-test.sh "$url"; else echo "No seo.url set."; fi

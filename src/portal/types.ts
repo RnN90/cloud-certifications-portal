@@ -24,7 +24,7 @@ export interface PortalConfig {
   intro: string;
   language: string;
   defaultTheme: "dark" | "light";
-  seo: { description: string; socialDescription?: string; indexable?: boolean };
+  seo: { description: string; socialDescription?: string; indexable?: boolean; url?: string };
   labels?: Partial<Labels>;
 }
 

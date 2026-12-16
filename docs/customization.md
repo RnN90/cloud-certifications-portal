@@ -26,18 +26,19 @@ The site icon is `public/favicon.svg`. Replace it if you want your own.
 
 `portal/portal.json`:
 
-| Field                   | Required | Meaning                                                                    |
-| ----------------------- | -------- | -------------------------------------------------------------------------- |
-| `title`                 | Yes      | Browser tab and social title                                               |
-| `owner`                 | Yes      | Your name, published as the author metadata                                |
-| `heading`               | Yes      | Main heading                                                               |
-| `intro`                 | Yes      | Sentence under the heading. `{count}` becomes the number of certifications |
-| `language`              | Yes      | Language tag, such as `en`                                                 |
-| `defaultTheme`          | Yes      | `dark` or `light`, for visitors who have not chosen                        |
-| `seo.description`       | Yes      | Description for search engines                                             |
-| `seo.socialDescription` | No       | Open Graph description. Uses `seo.description` when absent                 |
-| `seo.indexable`         | No       | `true` lets search engines index the portal. The default is `false`        |
-| `labels`                | No       | Replaces interface texts                                                   |
+| Field                   | Required | Meaning                                                                                                                                          |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`                 | Yes      | Browser tab and social title                                                                                                                     |
+| `owner`                 | Yes      | Your name, published as the author metadata                                                                                                      |
+| `heading`               | Yes      | Main heading                                                                                                                                     |
+| `intro`                 | Yes      | Sentence under the heading. `{count}` becomes the number of certifications                                                                       |
+| `language`              | Yes      | Language tag, such as `en`                                                                                                                       |
+| `defaultTheme`          | Yes      | `dark` or `light`, for visitors who have not chosen                                                                                              |
+| `seo.description`       | Yes      | Description for search engines                                                                                                                   |
+| `seo.socialDescription` | No       | Open Graph description. Uses `seo.description` when absent                                                                                       |
+| `seo.indexable`         | No       | `true` lets search engines index the portal. The default is `false`                                                                              |
+| `seo.url`               | No       | Public HTTPS address, such as `https://certifications.example.com`. Adds the canonical link and `og:url`, and CI checks it after each deployment |
+| `labels`                | No       | Replaces interface texts                                                                                                                         |
 
 `en` and `pt-BR` have built-in interface texts. For any other language, fill in all of `labels`; validation lists what is missing, and `tests/fixtures/edge-cases/portal.json` is a complete example in French. `labels.themeToggle` must contain the `themeLight` and `themeDark` texts, so that people who use voice control can name the button they see.
 
@@ -88,6 +89,19 @@ SVG files can contain code, so validation refuses scripts, event handlers, anima
 Two badges with identical content only produce a warning.
 
 Keep the `$schema` line in each file: editors such as VS Code use it to suggest fields and underline mistakes.
+
+## Day-to-day changes
+
+| Task                     | What to do                                                                                               |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Add a certification      | Put the badge in `badges/<provider>/`, then add an entry to `certifications.json` where it should appear |
+| Update a certification   | Edit its entry. Keep the `id` unchanged                                                                  |
+| Remove a certification   | Delete its entry and its badge file                                                                      |
+| Replace a badge          | Overwrite the file with the same name, or add the new file and change `badge`                            |
+| Add a provider           | Add it to `providers.json`, in display order, and create its badge folder                                |
+| Change texts or metadata | Edit `portal.json`                                                                                       |
+
+Then run `bun run validate` and `bun run dev` to check, and `bun run check` before committing. Open a pull request: after it is merged, CI publishes the change on its own, as the [deployment guide](deployment-azure.md#maintenance) explains.
 
 ## More than one portal
 

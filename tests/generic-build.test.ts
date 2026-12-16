@@ -26,6 +26,8 @@ const expectations: Record<string, (home: string, notFound: string, robots: stri
     expect(home).toContain("<title>Portail &lt;test&gt; &amp; &quot;démo&quot;</title>");
     expect(home).toContain('property="og:description" content="Cas limites (réseaux)"');
     expect(home).not.toContain("noindex");
+    expect(home).toContain('<link rel="canonical" href="https://portfolio.example.com/" />');
+    expect(notFound).not.toContain("canonical");
     expect(notFound).toContain("noindex");
     expect(robots).toContain("Allow: /");
   },

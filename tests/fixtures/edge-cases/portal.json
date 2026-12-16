@@ -9,7 +9,8 @@
   "seo": {
     "description": "Cas limites",
     "socialDescription": "Cas limites (réseaux)",
-    "indexable": true
+    "indexable": true,
+    "url": "https://portfolio.example.com"
   },
   "labels": {
     "credentials": "certifications",

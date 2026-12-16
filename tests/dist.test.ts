@@ -28,10 +28,29 @@ test("every local file referenced by the HTML exists", () => {
 });
 
 test("pages neither link to nor load from other origins", () => {
-  for (const page of pages) expect(page).not.toMatch(/(?:src|href)="(https?:)?\/\//);
+  // The canonical link is the portal's own public address, not another site.
+  const withoutCanonical = (page: string) => page.replace(/<link rel="canonical"[^>]*>/, "");
+  for (const page of pages)
+    expect(withoutCanonical(page)).not.toMatch(/(?:src|href)="(https?:)?\/\//);
 
   const css = readdirSync(new URL("assets/", dist)).filter((file) => file.endsWith(".css"));
   for (const file of css) expect(read(`assets/${file}`)).not.toMatch(/url\(["']?(https?:)?\/\//);
+});
+
+test("address and search engine settings agree", () => {
+  const { url, indexable } = portal.config.seo;
+  const [home, notFound] = pages as [string, string];
+  if (url) {
+    expect(home).toContain(`<link rel="canonical" href="${url}/" />`);
+    expect(home).toContain(`<meta property="og:url" content="${url}/" />`);
+  } else {
+    expect(home).not.toContain('rel="canonical"');
+  }
+  expect(notFound).not.toContain('rel="canonical"');
+  expect(notFound).toContain('content="noindex, nofollow"');
+  expect(home.includes('content="noindex, nofollow"')).toBe(!indexable);
+  expect(read("robots.txt")).toContain(indexable ? "Allow: /" : "Disallow: /");
+  expect(existsSync(new URL("sitemap.xml", dist))).toBe(false);
 });
 
 test("the Azure Static Web Apps settings ship with the site and keep the real 404", () => {
