@@ -1,17 +1,17 @@
 ---
-name: Bug report
-about: Something does not work as documented
+name: Relato de bug
+about: Algo não funciona conforme documentado
 labels: bug
 ---
 
-<!-- Security problem? Do not describe it here. See SECURITY.md. -->
+<!-- Problema de segurança? Não descreva aqui. Consulte SECURITY.md. -->
 
-**What happened, and what did you expect?**
+**O que aconteceu e o que era esperado?**
 
-**Steps to reproduce**
+**Passos para reproduzir**
 
-<!-- If it involves your portal files, include the output of `bun run validate`. -->
+<!-- Se envolver os arquivos do portal, inclua a saída de `bun run validate`. -->
 
-**Environment**
+**Ambiente**
 
-<!-- Operating system, Bun and Node.js versions, and browser if relevant. -->
+<!-- Sistema operacional, versões do Bun e Node.js e navegador, se aplicável. -->

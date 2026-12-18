@@ -1,20 +1,20 @@
-# Notice
+# Aviso Legal (Notice)
 
 Copyright (c) 2026 Renan Ortega.
 
-## What the MIT License covers
+## O que a Licença MIT cobre
 
-The [MIT License](LICENSE) applies only to material that its copyright holder can license: the source code, documentation, configuration and the images drawn for this project, such as those in `example/`, `tests/fixtures/` and `public/favicon.svg`.
+A [Licença MIT](LICENSE) aplica-se exclusivamente ao material que o detentor dos direitos autorais pode licenciar: o código-fonte, a documentação, os schemas/configurações e as imagens desenhadas especificamente para este projeto, como as contidas em `example/`, `tests/fixtures/` e `public/favicon.svg`.
 
-## What it does not cover
+## O que a Licença MIT não cobre
 
-The MIT License grants no right to use, copy or redistribute:
+A Licença MIT **não concede direito** de uso, cópia ou redistribuição sobre:
 
-- **Certification badges**, including everything in `portal/badges/`. They belong to their issuers.
-- **Names, trademarks and logos** of certification providers and other third parties. They are used only to identify credentials. The project is not affiliated with or endorsed by any provider.
-- **Personal certification data** in `portal/`, which describes the author's own credentials.
-- **Fonts**, licensed under the SIL Open Font License 1.1 next to the files in `public/fonts/`.
-- **Libraries**, under their own licenses, listed in `public/third-party-licenses.txt`.
-- **Any other content subject to third-party rights.**
+- **Badges de certificação**, incluindo os arquivos em `portal/badges/`, que pertencem aos respectivos emissores.
+- **Nomes, marcas registradas e logotipos** de provedores de certificação e terceiros, utilizados apenas para identificação das credenciais. O projeto não possui afiliação nem endosso de nenhum provedor.
+- **Dados pessoais de certificações** em `portal/`, que descrevem as credenciais do autor da instância de referência.
+- **Fontes tipográficas**, licenciadas sob a SIL Open Font License 1.1 junto aos arquivos em `public/fonts/`.
+- **Bibliotecas de terceiros**, regidas por suas respectivas licenças listadas em `public/third-party-licenses.txt`.
+- **Qualquer outro conteúdo sujeito a direitos de terceiros.**
 
-Copies and adaptations of this project must keep these exclusions in mind. Details, including the issuers' rules for badges, are in [docs/assets.md](docs/assets.md).
+Cópias, forks e adaptações deste projeto devem respeitar essas exclusões. Os detalhes, incluindo os termos de cada emissor de badge, estão documentados em [docs/assets.md](docs/assets.md).

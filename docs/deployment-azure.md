@@ -1,26 +1,24 @@
-# Publishing on Azure Static Web Apps
+# Publicação no Azure Static Web Apps
 
-This guide takes a working portal to a public address. Nothing here is required to run or build the portal locally.
+Este guia leva um portal já validado para um endereço público no Azure Static Web Apps. Nada descrito aqui é necessário para executar, testar ou gerar o build localmente, nem para hospedar o `dist/` em outro provedor estático.
 
-> This procedure published the project's own portal in December 2026, on the Free plan. Azure and GitHub change over time: if a step fails, compare it with the linked Microsoft documentation.
-
-## How it works
+## Como funciona o fluxo CI/CD
 
 ```text
-branch → pull request → CI → preview (optional) → review and merge → main → CI → production → smoke test
+branch → pull request → CI (quality) → preview (opcional) → revisão e merge → main → CI (quality) → production → smoke-test
 ```
 
-The `quality` job in `.github/workflows/ci.yml` runs every check and stores `dist/`. The deploy jobs publish that stored copy, identified by its id in the same run and checked by its digest, without building again. They are skipped until you set the variables in [step 3](#3-enable-the-deployment).
+O job `quality` em `.github/workflows/ci.yml` executa todos os quality gates e armazena `dist/` como artefato da execução. Os jobs de deploy publicam exatamente essa cópia validada (sem recompilar) e permanecem desativados até que a variável `AZURE_DEPLOY_ENABLED` seja definida como `true`.
 
-## Prerequisites
+## Pré-requisitos
 
-- An Azure subscription that allows production use, where you can create resources. Dev/test offers, such as Visual Studio subscription credits, are for development and testing only, and the script refuses them.
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), signed in with `az login`.
-- [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`, with administrator access to your repository.
+- Uma assinatura Azure elegível para produção (ex.: Pay-As-You-Go) onde você tenha permissão para criar ou gerenciar Resource Groups e Static Web Apps. Por padrão, `infra/azure/provision.sh` recusa ofertas dev/test (`MSDN*`, `*DevTest*`), pois os termos dessas ofertas destinam-se apenas a desenvolvimento e testes.
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) autenticado (`az login`).
+- [GitHub CLI](https://cli.github.com/) autenticado (`gh auth login`) com permissão administrativa no repositório.
 
-Names below are examples. Use your own.
+Os nomes abaixo são exemplos genéricos. Utilize os identificadores do seu próprio ambiente.
 
-## 1. Create the resources
+## 1. Provisionar os recursos no Azure
 
 ```bash
 infra/azure/provision.sh \
@@ -32,17 +30,17 @@ infra/azure/provision.sh \
   --budget-usd 1
 ```
 
-The script:
+O script é idempotente e:
 
-- refuses dev/test subscriptions, regions without Static Web Apps, and existing apps that are not Free, are in another region or are linked to a repository;
-- creates only what is missing, and never deletes anything;
-- creates the app without a repository link, so Azure adds no workflow of its own;
-- turns off preview environments in Azure;
-- with `--budget-usd`, creates a monthly cost alert for the resource group, sent to its owners. It is an alert, not a spending limit. On the Free plan the expected cost is zero.
+- recusa assinaturas dev/test (exceto na exceção estrita documentada para o ambiente de referência), regiões sem Static Web Apps e apps existentes em outro plano, outra região ou já vinculados diretamente a um repositório;
+- cria apenas o que estiver ausente, sem excluir recursos nem alterar tags de Resource Groups existentes;
+- cria o Static Web App sem vínculo direto ao GitHub (evitando workflows paralelos gerados pelo Azure);
+- desativa ambientes de preview (`stagingEnvironmentPolicy: Disabled`);
+- quando `--budget-usd` é informado, cria um alerta mensal de custo para os proprietários do Resource Group (trata-se de alerta, não de limite de bloqueio).
 
-Running it again only checks that everything is still in place. It prints the address of the app, ending in `azurestaticapps.net`.
+Ao final, o script exibe a URL padrão gerada pelo Azure (`https://<hostname>.azurestaticapps.net`).
 
-## 2. Configure GitHub
+## 2. Configurar o GitHub Environment e o deployment token
 
 ```bash
 infra/azure/connect-github.sh \
@@ -52,139 +50,90 @@ infra/azure/connect-github.sh \
   --repo <owner>/<repository>
 ```
 
-The script creates the `production` environment, allows deployments only from `main` without an administrator bypass, and stores the deployment token as the environment secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The token goes from Azure to GitHub in memory: it is not printed or saved to a file.
+O script cria/atualiza o environment `production` restrito à branch `main`, desativa bypass administrativo (`can_admins_bypass: false`) e grava o deployment token no secret `AZURE_STATIC_WEB_APPS_API_TOKEN` diretamente em memória (sem exibir nem gravar em disco).
 
-The environment has no required reviewers. Approving and merging the pull request is the human approval, and the deployment then runs on its own. If you want to approve each deployment too, add yourself as a reviewer in **Settings → Environments → production**, and leave **Prevent self-review** off so that you can approve your own deployments.
+Recomenda-se também proteger a branch `main` via Ruleset exigindo Pull Request, o status check `quality`, resolução de conversas e bloqueio de force push/deleção.
 
-Protecting `main` is also recommended: require a pull request, the `quality` check and resolved conversations, and block force pushes and deletion. If you work alone, do not require approvals: GitHub does not let you approve your own pull request.
-
-## 3. Enable the deployment
+## 3. Habilitar o deployment
 
 ```bash
 gh variable set AZURE_DEPLOY_ENABLED --body true --repo <owner>/<repository>
 ```
 
-The next merge into `main` publishes the portal: CI runs every check, and the `production` job publishes the files those checks approved. To stop deploying, delete the variable.
+A partir desse ponto, todo merge na `main` publica o artefato aprovado pelo job `quality`. Para interromper novas publicações sem tirar o site do ar, remova a variável (`gh variable delete AZURE_DEPLOY_ENABLED --repo <owner>/<repository>`).
 
-## 4. Check the result
+## 4. Verificar a publicação (`smoke-test`)
 
-The `smoke-test` job compares the published site with the build: the home page, every badge, font and script, the security headers and the 404 page. You can repeat it:
+O job `smoke-test` valida o site publicado contra o `dist/` aprovado pela CI:
 
-```bash
-bun run build
-scripts/smoke-test.sh https://your-address.azurestaticapps.net
-```
+- **Hostname nativo Azure:** quando `seo.url` está ausente, exige HTTP `200`, `index.html`, headers de segurança, `404.html` e todos os assets. Quando `seo.url` está configurado e o domínio personalizado está definido como **Default** no Azure SWA, valida o redirecionamento `HTTP 301` para `https://<domínio>/`, preservação de path/query string, ausência de loops e resposta `200` no destino.
+- **Origin Azure direto (`--connect-to`):** quando `seo.url` difere do hostname Azure, testa o origin Azure diretamente usando o domínio personalizado como `Host` e SNI TLS, validando certificado, HTTP `200`, headers, `404` e integridade de 100% dos arquivos mesmo quando há um proxy CDN à frente.
+- **Domínio público (`seo.url`):** valida DNS, HTTPS, redirecionamento HTTP → HTTPS, headers de segurança, `404.html` e todos os arquivos do build.
 
-## Previews
-
-Previews are optional, and the recommendation is to start without them. With a preview, each pull request gets its own temporary address. To turn them on, enable preview environments on the app in the Azure portal, run `connect-github.sh` again with `--environment preview` and `--branch` set to the branches allowed to preview, and create the variable `AZURE_PREVIEW_ENABLED` with the value `true`. The preview is updated on each commit, after CI passes, and removed when the pull request closes.
-
-Before enabling it, consider:
-
-- **Previews are public.** Anyone with the address can open them.
-- **The token is shared.** Azure has one token per resource, and it can publish both previews and production. Anyone who can push a branch to your repository could change the workflow and use it. If you do not fully trust everyone with write access, add required reviewers to `preview` or keep previews off.
-- **Forks and Dependabot get no preview.** GitHub does not give them secrets, and the workflow does not work around that. To see such a change, run the branch locally after reading it.
-- **The Free plan allows three previews at a time.**
-
-## How the token is protected
-
-Microsoft offers two ways to authenticate: a deployment token, which its documentation recommends, and a GitHub identity token. The [documented identity workflow](https://learn.microsoft.com/azure/static-web-apps/build-configuration) still passes the deployment token as well, so this project uses only the token and limits it as follows:
-
-- It is stored in GitHub environments, not as a repository-wide secret.
-- Only the deploy jobs receive it, and those jobs do not check out or run repository code.
-- The workflows never use `pull_request_target`.
-- Actions are pinned to exact commits. Microsoft's deploy action is an exception in part: it runs a Microsoft container image that can change without notice.
-
-The token only gives access to this one Static Web App. Replace it if it may have leaked, and periodically:
+Execução manual após `bun run build`:
 
 ```bash
-az staticwebapp secrets reset-api-key --name swa-my-portal-prd --resource-group rg-my-portal-prd
+scripts/smoke-test.sh https://seu-portal.azurestaticapps.net dist
 ```
 
-Then run `connect-github.sh` again for each environment.
+## Previews (opcional)
 
-## Custom domain and HTTPS
+Por padrão, ambientes de preview ficam desativados. Para ativá-los em Pull Requests do próprio repositório (nunca para forks ou Dependabot), habilite staging environments no Azure, execute `connect-github.sh` para `--environment preview` e defina a variável `AZURE_PREVIEW_ENABLED=true`. Lembre-se de que o plano Free permite até 3 previews simultâneos e que previews são publicamente acessíveis por URL.
 
-The Free plan allows two custom domains per app, with certificates that Azure issues and renews at no cost.
+## Proteção do token de deployment
 
-1. At your DNS provider, create a `CNAME` record from the subdomain, such as `certifications`, to the app's address, ending in `azurestaticapps.net`. With Cloudflare, set the proxy status to **DNS only**: Azure must answer directly to validate the domain and issue the certificate.
-2. Check that the name resolves: `dig +short CNAME certifications.example.com`.
-3. Add the domain to the app:
+- Armazenado apenas no GitHub Environment `production` (nunca em nível de repositório).
+- Os jobs de deploy não executam `actions/checkout` nem código arbitrário do repositório.
+- O workflow não utiliza `pull_request_target` nem `workflow_run`.
+- Todas as GitHub Actions são fixadas por SHA de commit.
+- Para rotacionar o token:
+
+```bash
+az staticwebapp secrets reset-api-key --name swa-my-portal-prd --resource-group rg-my-portal-prd --subscription <subscription-id>
+infra/azure/connect-github.sh --subscription <subscription-id> --resource-group rg-my-portal-prd --name swa-my-portal-prd --repo <owner>/<repository>
+```
+
+## Domínio personalizado, TLS e Cloudflare
+
+O plano Free permite até 2 domínios personalizados com certificado TLS gerenciado e renovado gratuitamente pelo Azure.
+
+1. No provedor DNS, crie um registro `CNAME` do subdomínio desejado (ex.: `certifications`) apontando para `<hostname>.azurestaticapps.net`. No Cloudflare, inicie com proxy em **DNS only** (nuvem cinza) para que o Azure valide o domínio e emita o certificado.
+2. Confirme a propagação: `dig +short CNAME certifications.example.com`.
+3. Vincule o domínio no Azure:
 
    ```bash
    az staticwebapp hostname set --name swa-my-portal-prd --resource-group rg-my-portal-prd \
      --subscription <subscription-id> --hostname certifications.example.com
    ```
 
-4. Wait until `az staticwebapp hostname list` shows the domain as `Ready`. Issuing the certificate can take several minutes.
-5. Set `seo.url` in `portal.json` to the new address and merge it. The canonical link then points to it, and the smoke test also checks it after every deployment, including its certificate, the redirect from HTTP, the Azure origin directly (`--connect-to`), and—when the custom domain is set as Default—the HTTP 301 redirect from the native `azurestaticapps.net` hostname.
+4. Aguarde até que `az staticwebapp hostname list` exiba o status `Ready`.
+5. Defina `seo.url` em `portal/portal.json` com o endereço HTTPS oficial e integre via Pull Request.
+6. Caso ative o **Cloudflare Proxy** (nuvem laranja) após a validação inicial:
+   - Configure o modo SSL/TLS do Cloudflare como **Full (strict)** para validar o certificado gerenciado pelo Azure no origin.
+   - Defina `CLOUDFLARE_PROXY_ENABLED=true` nas variáveis do repositório caso deseje que o `smoke-test` exija os headers de proxy (`server: cloudflare`, `cf-ray`). Essa variável é totalmente opcional e o portal funciona sem Cloudflare.
+   - **Renovação do certificado:** O Azure renova o certificado automaticamente via desafio HTTP-01 (`/.well-known/acme-challenge/`). Mantenha esse caminho acessível sem bloqueio ou redirecionamento indevido no Cloudflare (ou alterne brevemente para _DNS only_ se uma renovação exigir acesso direto).
+   - **Observação sobre `robots.txt`:** Quando o Cloudflare Managed `robots.txt` (_Content Signals_) está ativo, o edge insere seu cabeçalho gerenciado antes das regras do portal; o `smoke-test` valida que as regras de `dist/robots.txt` permanecem íntegras ao final do arquivo e verifica a igualdade byte a byte diretamente no origin Azure via `--connect-to`.
 
-If you enable Cloudflare Proxy (orange cloud) after domain validation:
+Quando o domínio final estiver validado e caso deseje indexação por buscadores, altere `seo.indexable` para `true` em `portal/portal.json`.
 
-- Use Cloudflare SSL/TLS mode **Full (strict)** so Cloudflare validates the Azure-managed origin certificate.
-- Set the repository variable `CLOUDFLARE_PROXY_ENABLED` to `true` only if you want `smoke-test` to assert Cloudflare proxy headers (`server: cloudflare`, `cf-ray`).
-- **Certificate renewal:** Azure renews managed certificates automatically via HTTP-01 (`/.well-known/acme-challenge/`). Keep Cloudflare rules from blocking or rewriting `/.well-known/acme-challenge/*` (or switch briefly to **DNS only** if renewal validation requires direct access).
+## Manutenção e rollback
 
-A root domain, such as `example.com`, needs an `ALIAS`, `ANAME` or flattened `CNAME` record instead; see [Microsoft's guide](https://learn.microsoft.com/azure/static-web-apps/custom-domain). The default `azurestaticapps.net` address keeps working.
+| Tarefa                  | Como executar                                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Publicar alteração      | Mesclar Pull Request na `main`; o CI valida, publica e executa o `smoke-test`                                    |
+| Pausar novos deploys    | `gh variable delete AZURE_DEPLOY_ENABLED --repo <owner>/<repository>` (o site publicado permanece no ar)         |
+| Rollback                | `git revert -m 1 <merge-commit>` via Pull Request (reexecutar workflow antigo falha na proteção de commit atual) |
+| Desprovisionar recursos | Excluir o Static Web App (`az staticwebapp delete`) e, se dedicado, o Resource Group (`az group delete`)         |
 
-When the final address works, set `seo.indexable` to `true` if search engines should find the portal. `robots.txt` and the page metadata change together.
+## Planos e custos
 
-## Hosting settings
+No plano **Free** do Azure Static Web Apps (100 GB/mês de banda, 250 MB de tamanho de site, 2 domínios personalizados, sem SLA financeiro), o custo esperado é **zero**: ao atingir a cota de banda, o serviço interrompe a entrega em vez de gerar cobrança automática. Consulte a [página de preços do Azure Static Web Apps](https://azure.microsoft.com/pricing/details/app-service/static/).
 
-`public/staticwebapp.config.json` is published with the site:
+## Solução de problemas
 
-- Unknown addresses show `404.html` with status 404. There is deliberately no `navigationFallback`, which would answer 200 for pages that do not exist.
-- A Content Security Policy allows only the portal's own files. Adding analytics or external images requires changing it.
-- Files in `assets/` have unique names and are cached for a year. Fonts are cached for a week and badges for a day.
-
-`bun run preview` sends the same security headers, so the browser tests cover them.
-
-## Maintenance
-
-| Task                             | How                                                                                                                     |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Publish a change                 | Merge a pull request into `main`; CI tests it, deploys it and runs the smoke test                                       |
-| Check a deployment               | The `production` and `smoke-test` jobs of the run on `main`, or `scripts/smoke-test.sh <address>` after `bun run build` |
-| Roll back                        | See [Rollback](#rollback)                                                                                               |
-| Stop new deployments             | `gh variable delete AZURE_DEPLOY_ENABLED`. The site stays online as it is                                               |
-| Rotate the token                 | `az staticwebapp secrets reset-api-key`, then run `connect-github.sh` again                                             |
-| Re-create or check the resources | Run `provision.sh` again with the same options. It only creates what is missing                                         |
-| Check costs                      | Azure portal → **Cost Management** for the resource group. The budget alert warns the owners                            |
-
-## Rollback
-
-Revert the change with a pull request:
-
-```bash
-git revert -m 1 <merge-commit>
-```
-
-It goes through the same checks and deploys when merged. Re-running an old workflow does not work as a rollback: the production job only accepts the latest commit of `main`.
-
-## Plans and cost
-
-|                         | Free      | Standard                                                                                         |
-| ----------------------- | --------- | ------------------------------------------------------------------------------------------------ |
-| Price                   | No charge | Monthly, per app; see [pricing](https://azure.microsoft.com/pricing/details/app-service/static/) |
-| Bandwidth per month     | 100 GB    | 100 GB, then charged per GB                                                                      |
-| Site size               | 250 MB    | 500 MB                                                                                           |
-| Previews at a time      | 3         | 10                                                                                               |
-| Custom domains          | 2         | 5 or more                                                                                        |
-| Service level agreement | No        | Yes                                                                                              |
-
-Checked in December 2026 against the [plans](https://learn.microsoft.com/azure/static-web-apps/plans) and [quotas](https://learn.microsoft.com/azure/static-web-apps/quotas) pages. The Free plan is enough for a personal portfolio. Above its limits, Azure stops serving the site instead of charging you. The optional budget alert warns the owners if any cost appears, for example after a change of plan.
-
-For a single resource, the commands above are simpler than infrastructure as code. If you already use Terraform, the resource is [`azurerm_static_web_app`](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/static_web_app). Its state contains the deployment token, so store the state securely.
-
-## Troubleshooting
-
-| Symptom                                                 | Likely cause                                                                                                                                                               |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provision.sh` refuses an existing resource             | It is in another region, on another plan or linked to a repository. Fix it by hand or choose other names                                                                   |
-| Deploy jobs are skipped                                 | `AZURE_DEPLOY_ENABLED` is not exactly `true`, or the run is not from `main`                                                                                                |
-| Deploy waits                                            | An environment reviewer has to approve it                                                                                                                                  |
-| Deploy rejects the token                                | Secret missing from that environment, token reset, or the resource uses GitHub instead of a deployment token under **Settings → Configuration → Deployment configuration** |
-| "Only the latest commit of main may be published" fails | A newer commit arrived; its own run will publish it                                                                                                                        |
-| Preview fails with several open pull requests           | The plan's preview limit was reached; close one                                                                                                                            |
-| Smoke test reports a missing header or different page   | The site is still updating, or something in front of it changes the response                                                                                               |
-| Images or scripts you added do not load                 | The Content Security Policy blocks other sites                                                                                                                             |
+| Sintoma                                          | Causa provável                                                                            |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `provision.sh` recusa recurso ou assinatura      | Assinatura dev/test, região divergente ou app já vinculado diretamente a repositório      |
+| Jobs de deploy ignorados                         | `AZURE_DEPLOY_ENABLED` diferente de `true` ou execução fora da `main`                     |
+| Erro `HTTP 301` inesperado no `smoke-test`       | Domínio personalizado definido como Default no Azure sem `--expected-url` / `seo.url`     |
+| Falha no desafio TLS ou renovação de certificado | Proxy ativo impedindo validação direta ou regra bloqueando `/.well-known/acme-challenge/` |

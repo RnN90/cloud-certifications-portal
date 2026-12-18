@@ -1,111 +1,110 @@
-# Customization guide
+# Guia de customização
 
-Everything about a portal is in one folder, `portal/`. You never need to edit `src/`.
+Toda a configuração de um portal fica em uma única pasta, `portal/`. Não é necessário editar nenhum arquivo em `src/`.
 
-## First portal, step by step
+## Primeiro portal, passo a passo
 
-1. Copy this repository with a fork, a clone or a release's source archive.
-2. Run `bun install --frozen-lockfile`.
-3. Replace the author's content:
+1. Obtenha o código via clone, fork ou arquivo fonte de uma release.
+2. Instale as dependências:
+
+   ```bash
+   bun install --frozen-lockfile --ignore-scripts
+   ```
+
+3. Substitua o conteúdo da instância de referência pelo catálogo demonstrativo:
 
    ```bash
    rm -rf portal tests/original-catalog
    cp -r example portal
    ```
 
-4. Edit `portal/portal.json`.
-5. List your providers in `portal/providers.json` and your certifications in `portal/certifications.json`.
-6. Put the badges in `portal/badges/` and delete the sample ones.
-7. Run `bun run validate` until it passes, then `bun run dev` to see the result.
-8. Run `bun run check`.
-9. Publish with the [Azure guide](deployment-azure.md).
+4. Edite `portal/portal.json`.
+5. Liste os provedores em `portal/providers.json` e as certificações em `portal/certifications.json`.
+6. Adicione seus badges em `portal/badges/` e remova os arquivos de exemplo.
+7. Execute `bun run validate` até zerar erros e visualize com `bun run dev`.
+8. Execute `bun run check`.
+9. Publique em qualquer servidor estático ou siga o [guia de deployment no Azure](deployment-azure.md).
 
-The site icon is `public/favicon.svg`. Replace it if you want your own.
+O ícone do site fica em `public/favicon.svg`. Substitua-o caso queira um ícone próprio.
 
-## Portal settings
+## Configurações do portal (`portal/portal.json`)
 
-`portal/portal.json`:
+| Campo                   | Obrigatório | Significado                                                                                                                              |
+| ----------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`                 | Sim         | Título da aba do navegador e metadados sociais                                                                                           |
+| `owner`                 | Sim         | Seu nome, publicado nos metadados de autoria                                                                                             |
+| `heading`               | Sim         | Título principal da página                                                                                                               |
+| `intro`                 | Sim         | Texto abaixo do título; `{count}` é substituído pela quantidade de certificações                                                         |
+| `language`              | Sim         | Tag de idioma BCP 47, como `pt-BR` ou `en`                                                                                               |
+| `defaultTheme`          | Sim         | `dark` ou `light`, para visitantes sem preferência salva                                                                                 |
+| `seo.description`       | Sim         | Descrição para mecanismos de busca                                                                                                       |
+| `seo.socialDescription` | Não         | Descrição Open Graph (usa `seo.description` quando ausente)                                                                              |
+| `seo.indexable`         | Não         | `true` permite indexação por buscadores; padrão `false` (`noindex, nofollow` e `Disallow: /`)                                            |
+| `seo.url`               | Não         | URL HTTPS pública (ex.: `https://certifications.example.com`). Adiciona `canonical` e `og:url` e ativa verificação no `smoke-test` do CI |
+| `labels`                | Não         | Sobrescreve todos os textos da interface                                                                                                 |
 
-| Field                   | Required | Meaning                                                                                                                                          |
-| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`                 | Yes      | Browser tab and social title                                                                                                                     |
-| `owner`                 | Yes      | Your name, published as the author metadata                                                                                                      |
-| `heading`               | Yes      | Main heading                                                                                                                                     |
-| `intro`                 | Yes      | Sentence under the heading. `{count}` becomes the number of certifications                                                                       |
-| `language`              | Yes      | Language tag, such as `en`                                                                                                                       |
-| `defaultTheme`          | Yes      | `dark` or `light`, for visitors who have not chosen                                                                                              |
-| `seo.description`       | Yes      | Description for search engines                                                                                                                   |
-| `seo.socialDescription` | No       | Open Graph description. Uses `seo.description` when absent                                                                                       |
-| `seo.indexable`         | No       | `true` lets search engines index the portal. The default is `false`                                                                              |
-| `seo.url`               | No       | Public HTTPS address, such as `https://certifications.example.com`. Adds the canonical link and `og:url`, and CI checks it after each deployment |
-| `labels`                | No       | Replaces interface texts                                                                                                                         |
+Os idiomas `en` e `pt-BR` já possuem textos embutidos. Para outros idiomas, preencha `labels` integralmente (`tests/fixtures/edge-cases/portal.json` traz um exemplo completo em francês). `labels.themeToggle` deve conter `themeLight` e `themeDark` para acessibilidade por controle de voz.
 
-`en` and `pt-BR` have built-in interface texts. For any other language, fill in all of `labels`; validation lists what is missing, and `tests/fixtures/edge-cases/portal.json` is a complete example in French. `labels.themeToggle` must contain the `themeLight` and `themeDark` texts, so that people who use voice control can name the button they see.
+## Provedores (`portal/providers.json`)
 
-## Providers
-
-`portal/providers.json` lists the providers in the order their sections appear. Any issuer works:
+Lista os provedores na ordem em que as seções serão exibidas:
 
 ```json
-{ "id": "my-provider", "name": "My Provider" }
+{ "id": "meu-provedor", "name": "Meu Provedor" }
 ```
 
-`id` uses lowercase letters, digits and hyphens. `name` is the section heading. Providers without certifications are not shown.
+- `id`: apenas letras minúsculas, dígitos e hífens.
+- `name`: título exibido na seção. Provedores sem certificações não são renderizados.
 
-## Certifications
+## Certificações (`portal/certifications.json`)
 
-Each entry in `portal/certifications.json` has four fields, all required:
+Cada entrada possui quatro campos obrigatórios:
 
-| Field      | Meaning                                                        |
-| ---------- | -------------------------------------------------------------- |
-| `id`       | Unique and stable, in lowercase letters, digits and hyphens    |
-| `name`     | Official certification name                                    |
-| `provider` | An `id` from `providers.json`                                  |
-| `badge`    | Path inside `badges/`, such as `my-provider/certification.png` |
+| Campo      | Significado                                                         |
+| ---------- | ------------------------------------------------------------------- |
+| `id`       | Identificador único e estável (letras minúsculas, dígitos e hífens) |
+| `name`     | Nome oficial da certificação                                        |
+| `provider` | Um `id` existente em `providers.json`                               |
+| `badge`    | Caminho relativo dentro de `badges/` (ex.: `meu-provedor/cert.png`) |
 
-Within a provider, certifications appear in the order of the file. Other fields, such as dates or status, are refused because the portal does not show them.
-
-An empty list is valid: the page then says that no certifications have been published yet.
+Dentro de cada provedor, as certificações são exibidas na ordem do arquivo. Campos extras (como datas ou status) são recusados pela validação. Uma lista vazia é válida e exibe a mensagem correspondente.
 
 ## Badges
 
-- Formats: `.png`, `.webp`, `.jpg` and `.svg`, up to 1 MB each. Square images look best; they are shown at 72 × 72 pixels.
-- Names use lowercase letters, digits and hyphens.
-- Every file in `badges/` must be used by exactly one certification, so that nothing is published by accident.
-- Images are never downloaded for you. Get each badge from its issuer and check the issuer's usage rules.
+- **Formatos aceitos:** `.png`, `.webp`, `.jpg` e `.svg`, até `1 MB` por arquivo. Imagens quadradas têm melhor enquadramento (exibição em `72 × 72` pixels).
+- **Nomenclatura:** letras minúsculas, dígitos e hífens.
+- **Uso exclusivo:** todo arquivo em `badges/` deve estar referenciado por exatamente uma certificação (sem arquivos órfãos).
+- **Origem:** nunca há download automático; obtenha cada badge diretamente do emissor e respeite suas regras de uso.
+- **Segurança em SVG:** arquivos `.svg` com scripts, event handlers, animações, conteúdo embutido, `DOCTYPE` ou referências externas são recusados pela validação. Se um badge legítimo for recusado, exporte-o como PNG.
 
-SVG files can contain code, so validation refuses scripts, event handlers, animation, embedded content, `DOCTYPE`, and references to anything outside the file. If a legitimate badge is refused, export it as PNG.
+## Validação
 
-## Validation
-
-`bun run validate` checks the three files against the schemas in `schemas/`, then checks ids, references and badge files. `bun run build` and CI run the same checks and stop on any error:
+`bun run validate` valida os três arquivos contra os schemas em `schemas/`, além de IDs, referências e integridade dos badges. `bun run build` e o CI executam a mesma validação e interrompem o processo ao encontrar erros:
 
 ```text
-2 problem(s) in /path/to/portal:
+2 problem(s) in /caminho/para/portal:
   ✗ certifications.json: "cloud-architect" uses unknown provider "exmaple-cloud"
   ✗ certifications.json: "cloud-architect" needs badges/architect.png, which does not exist
 ```
 
-Two badges with identical content only produce a warning.
+Badges com conteúdo idêntico emitem apenas um aviso (_warning_). Mantenha a propriedade `$schema` nos arquivos JSON para suporte a validação em editores como o VS Code.
 
-Keep the `$schema` line in each file: editors such as VS Code use it to suggest fields and underline mistakes.
+## Manutenção no dia a dia
 
-## Day-to-day changes
+| Tarefa                   | Procedimento                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| Adicionar certificação   | Coloque o badge em `badges/<provedor>/` e adicione a entrada em `certifications.json`        |
+| Atualizar certificação   | Edite a entrada mantendo o `id` inalterado                                                   |
+| Remover certificação     | Remova a entrada de `certifications.json` e exclua o arquivo de badge correspondente         |
+| Substituir badge         | Sobrescreva o arquivo mantendo o nome, ou adicione o novo arquivo e atualize o campo `badge` |
+| Adicionar provedor       | Inclua em `providers.json` na posição desejada e crie a pasta correspondente em `badges/`    |
+| Alterar textos/metadados | Edite `portal.json`                                                                          |
 
-| Task                     | What to do                                                                                               |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Add a certification      | Put the badge in `badges/<provider>/`, then add an entry to `certifications.json` where it should appear |
-| Update a certification   | Edit its entry. Keep the `id` unchanged                                                                  |
-| Remove a certification   | Delete its entry and its badge file                                                                      |
-| Replace a badge          | Overwrite the file with the same name, or add the new file and change `badge`                            |
-| Add a provider           | Add it to `providers.json`, in display order, and create its badge folder                                |
-| Change texts or metadata | Edit `portal.json`                                                                                       |
+Após editar, execute `bun run validate`, confira com `bun run dev`, valide com `bun run check` e abra um Pull Request.
 
-Then run `bun run validate` and `bun run dev` to check, and `bun run check` before committing. Open a pull request: after it is merged, CI publishes the change on its own, as the [deployment guide](deployment-azure.md#maintenance) explains.
+## Múltiplos portais no mesmo workspace
 
-## More than one portal
-
-`PORTAL_DIR` selects another folder and `DIST_DIR` another output:
+As variáveis `PORTAL_DIR` e `DIST_DIR` permitem selecionar pastas alternativas de entrada e saída:
 
 ```bash
 PORTAL_DIR=example bun run dev
