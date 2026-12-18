@@ -1,5 +1,5 @@
-# Validates every change. The deploy jobs publish the artifact that "quality" approved and stay
-# off until the repository variables described in docs/deployment-azure.md are set.
+# Valida todas as alterações. Os jobs de deploy publicam o mesmo artefato aprovado pelo job "quality"
+# e permanecem desativados até que AZURE_DEPLOY_ENABLED=true seja configurado (veja docs/deployment-azure.md).
 name: CI
 
 on:
@@ -69,6 +69,51 @@ jobs:
           path: dist
           if-no-files-found: error
           retention-days: 7
+
+  # Homologa o pacote sanitizado (git archive) sem dados pessoais, sem .git e sem secrets.
+  distribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.22.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - name: Extrair e validar pacote sanitizado de distribuição
+        run: |
+          pkg="/tmp/ccp-release-pkg"
+          rm -rf "$pkg" && mkdir -p "$pkg"
+          git archive --format=tar HEAD | tar -x -C "$pkg"
+          cd "$pkg"
+          test ! -e portal && test ! -e tests/original-catalog && test ! -e docs/parity && test ! -e .git
+          bun install --frozen-lockfile --ignore-scripts
+          PORTAL_DIR=example bun run validate
+          cp -r example portal
+          bun run check
+          node -e '
+            const fs = require("node:fs");
+            const p = JSON.parse(fs.readFileSync("portal/portal.json", "utf8"));
+            p.title = "Custom Demo Portal";
+            p.owner = "Demo Maintainer";
+            fs.writeFileSync("portal/portal.json", JSON.stringify(p, null, 2));
+          '
+          bun run build
+          bun run preview -- --port 4195 --host 127.0.0.1 >/tmp/preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4195/ >/dev/null 2>&1; then break; fi
+            sleep 0.5
+          done
+          scripts/smoke-test.sh http://127.0.0.1:4195 dist
+          grep -q "Custom Demo Portal" dist/index.html
+          ! grep -qE "https?://" dist/index.html
+          rm -rf "$pkg"
 
   # Pull requests from forks and from Dependabot never reach this job: they get no secrets.
   preview:

@@ -1,7 +1,7 @@
 {
   "name": "cloud-certifications-portal",
   "version": "1.0.0",
-  "description": "Static, reusable portfolio for professional certifications",
+  "description": "Portfólio estático e reutilizável para certificações profissionais",
   "license": "MIT",
   "private": true,
   "type": "module",

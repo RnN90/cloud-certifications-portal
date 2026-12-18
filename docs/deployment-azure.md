@@ -32,7 +32,7 @@ infra/azure/provision.sh \
 
 O script é idempotente e:
 
-- recusa assinaturas dev/test (exceto na exceção estrita documentada para o ambiente de referência), regiões sem Static Web Apps e apps existentes em outro plano, outra região ou já vinculados diretamente a um repositório;
+- recusa assinaturas dev/test e Resource Groups em região divergente por padrão (exigindo flags explícitas `--allow-devtest-risk` ou `--allow-existing-rg-region` caso o operador decida assumir o risco, o que não altera os termos da Microsoft) e apps existentes em outro plano, outra região ou já vinculados diretamente a um repositório;
 - cria apenas o que estiver ausente, sem excluir recursos nem alterar tags de Resource Groups existentes;
 - cria o Static Web App sem vínculo direto ao GitHub (evitando workflows paralelos gerados pelo Azure);
 - desativa ambientes de preview (`stagingEnvironmentPolicy: Disabled`);
