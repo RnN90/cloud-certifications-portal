@@ -1,9 +1,9 @@
 ---
-name: Documentation
-about: Something is missing, wrong or unclear
+name: Documentação
+about: Algo está ausente, incorreto ou pouco claro
 labels: documentation
 ---
 
-**Page or section**
+**Página ou seção**
 
-**What is missing, wrong or unclear?**
+**O que está ausente, incorreto ou pouco claro?**

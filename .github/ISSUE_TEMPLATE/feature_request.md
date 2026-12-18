@@ -1,11 +1,11 @@
 ---
-name: Feature request
-about: Suggest an improvement
+name: Solicitação de melhoria
+about: Sugerir uma melhoria para o projeto
 labels: enhancement
 ---
 
-**What are you trying to do?**
+**O que você está tentando resolver?**
 
-**What would help?**
+**O que ajudaria?**
 
-<!-- The portal is meant to stay static and simple: no backend, accounts or database. -->
+<!-- O portal foi projetado para permanecer estático e simples: sem backend, contas de usuário ou banco de dados. -->

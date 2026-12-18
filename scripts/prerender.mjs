@@ -1,8 +1,11 @@
 // Writes the rendered pages into the client build, so dist/ needs no server.
 import { readFile, rm, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const dist = new URL(`../${process.env["DIST_DIR"] ?? "dist"}/`, import.meta.url);
-const ssr = new URL("../.ssr/", import.meta.url);
+const rootDir = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const dist = pathToFileURL(`${resolve(rootDir, process.env["DIST_DIR"] ?? "dist")}/`);
+const ssr = pathToFileURL(`${resolve(rootDir, ".ssr")}/`);
 
 const { renderPages } = await import(new URL("entry-server.js", ssr).href);
 const template = await readFile(new URL("index.html", dist), "utf8");

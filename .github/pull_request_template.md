@@ -1,9 +1,9 @@
-## What changes
+## O que muda
 
-<!-- What is different for the person visiting, customizing or publishing the portal? -->
+<!-- O que muda para quem visita, customiza ou publica o portal? -->
 
-## Checks
+## Verificações
 
-- [ ] `bun run check` and `bun run test:e2e` pass
-- [ ] Documentation updated, if behavior or settings changed
-- [ ] No third-party badges or personal data added outside `portal/`
+- [ ] `bun run check` e `bun run test:e2e` aprovados
+- [ ] Documentação atualizada, caso comportamento ou configurações tenham mudado
+- [ ] Nenhum badge de terceiro ou dado pessoal adicionado fora de `portal/`

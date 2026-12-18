@@ -1,55 +1,56 @@
-# Assets and licensing
+# Assets e licenciamento
 
-Every file is served by the portal itself. [NOTICE.md](../NOTICE.md) defines which of them the MIT License covers.
+Todos os arquivos são servidos localmente pelo próprio portal. O arquivo [NOTICE.md](../NOTICE.md) define o escopo da Licença MIT.
 
-| What                                                                 | Who owns it                       | Terms                                                                        |
-| -------------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
-| Source code and documentation                                        | Project author                    | MIT License, in `LICENSE`, with the scope in `NOTICE.md`                     |
-| Images in `example/` and `tests/fixtures/`, and `public/favicon.svg` | Project author                    | MIT License. Drawn for this project, with no third-party marks               |
-| Fonts in `public/fonts/`                                             | Their authors                     | SIL Open Font License 1.1, included next to the files                        |
-| React, Lucide and Tailwind CSS, in the site's files                  | Their authors                     | MIT and ISC/MIT, in `public/third-party-licenses.txt`                        |
-| Badges in `portal/badges/`                                           | Microsoft, AWS, Oracle and Google | Trademarks of their issuers. **Not covered by any license of this project**  |
-| Provider and certification names                                     | Their issuers                     | Trademarks, used to identify the credentials                                 |
-| Data in `portal/`                                                    | Project author                    | Personal information about the author's credentials. Replace it in your copy |
+| Material                                                        | Titular                         | Termos                                                                                   |
+| --------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
+| Código-fonte e documentação                                     | Autor do projeto                | Licença MIT (`LICENSE`), com escopo delimitado em `NOTICE.md`                            |
+| Imagens em `example/`, `tests/fixtures/` e `public/favicon.svg` | Autor do projeto                | Licença MIT. Desenhadas para este projeto, sem marcas de terceiros                       |
+| Fontes em `public/fonts/`                                       | Respectivos autores             | SIL Open Font License 1.1, incluída ao lado dos arquivos                                 |
+| React, Lucide e Tailwind CSS nos arquivos do site               | Respectivos autores             | MIT e ISC/MIT, listadas em `public/third-party-licenses.txt`                             |
+| Badges em `portal/badges/`                                      | Microsoft, AWS, Oracle e Google | Marcas registradas de seus emissores. **Não cobertos por nenhuma licença deste projeto** |
+| Nomes de provedores e certificações                             | Respectivos emissores           | Marcas registradas usadas apenas para identificar as credenciais                         |
+| Dados em `portal/`                                              | Autor do projeto                | Informações pessoais das credenciais do autor. Substitua na sua cópia                    |
 
-The project is not affiliated with or endorsed by any certification provider.
+Este projeto não possui afiliação, patrocínio nem endosso de nenhum provedor de certificações.
 
-## Using certification badges
+## Uso de badges de certificação
 
-Three uses may need different permissions:
+Três usos distintos exigem permissões diferentes:
 
-1. **Showing a credential you earned** on your own portfolio. This is what badge programs are for, under each issuer's rules.
-2. **Keeping the image in a public repository**, where anyone can copy it.
-3. **Shipping the image in a reusable template**, for people who did not earn it.
+1. **Exibição pública da própria credencial** no portfólio pessoal do titular (finalidade prevista pelos programas de badges, sujeita às regras de cada emissor).
+2. **Manutenção dos arquivos no repositório público**, onde qualquer terceiro pode clonar o histórico Git.
+3. **Redistribuição em template ou pacote reutilizável** para terceiros que não conquistaram a credencial.
 
-What the issuers' public documents said on 2026-12-11. This is a summary, not legal advice:
+Resumo das políticas públicas dos emissores consultadas em 2026-12-11 (não constitui parecer jurídico):
 
-| Issuer                                                                                    | Showing your own badge                                                                           | Passing it on to others                                                                                                       |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| [AWS](https://aws.amazon.com/certification/certification-agreement/)                      | Allowed to indicate your status, while the certification is valid and without changing the image | Not allowed: the license cannot be transferred or sublicensed                                                                 |
-| [Microsoft](https://learn.microsoft.com/credentials/support/credential-program-agreement) | You may disclose credentials you hold; no explicit rule for badge images was found               | Not granted: [brand assets](https://www.microsoft.com/legal/intellectualproperty/trademarks), badges included, need a license |
-| [Google Cloud](https://cloud.google.com/certification/terms)                              | Allowed to represent your own certification, following Google's brand guidelines                 | Not addressed in the terms                                                                                                    |
-| Oracle                                                                                    | Not confirmed: the official pages could not be read                                              | Not confirmed                                                                                                                 |
+| Emissor                                                                                   | Exibição da própria credencial                                                               | Modificação / Redistribuição a terceiros                                                                                        |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [AWS](https://aws.amazon.com/certification/certification-agreement/)                      | Permitida para indicar status válido, sem alterar a imagem                                   | **Não permitida:** licença intransferível e não sublicenciável                                                                  |
+| [Microsoft](https://learn.microsoft.com/credentials/support/credential-program-agreement) | Permite divulgar credenciais obtidas; sem regra explícita localizada para arquivos de imagem | **Não concedida:** [ativos de marca](https://www.microsoft.com/legal/intellectualproperty/trademarks) exigem licença específica |
+| [Google Cloud](https://cloud.google.com/certification/terms)                              | Permitida para representar sua própria certificação seguindo as diretrizes de marca          | Não endereçada nos termos consultados                                                                                           |
+| Oracle                                                                                    | **Não confirmada:** páginas oficiais não puderam ser lidas                                   | **Não confirmada**                                                                                                              |
 
-So this project treats the badges as material for use 1 only. Source archives exclude `portal/`, and the example uses images drawn for this project. Copying the repository itself still copies the author's badges: remove them as the [customization guide](customization.md) shows, and use only badges you earned, obtained from the issuer.
+Portanto, a Licença MIT deste projeto **não autoriza** copiar, modificar ou redistribuir imagens de terceiros. Terceiros que clonarem o repositório devem remover `portal/` e utilizar exclusivamente badges obtidos diretamente dos emissores para as próprias credenciais (veja [docs/customization.md](customization.md)).
 
-The MIT License of this project does not change any of the above.
+## Limites da exclusão de distribuição (`.gitattributes`)
 
-## Limits of the reusable archive
+O arquivo fonte de release (`git archive` / downloads automáticos de release do GitHub) exclui `/portal`, `/tests/original-catalog`, `/docs/parity` e `/docs/parity-report.md`, conforme definido em [.gitattributes](../.gitattributes).
 
-The source archive of a release (`git archive`) leaves out `portal/`, the tests of the original catalog and the parity images, as `.gitattributes` defines. The badges are still in the public repository, in forks and clones, and in the Git history. The archive only keeps them out of the reusable package. Separating the reusable engine from the personal catalog into different repositories is a possible future step.
+Entretanto, `export-ignore` **não remove** esses arquivos do repositório público nem do histórico Git. Enquanto `portal/badges/` permanecer no repositório público, os arquivos continuam acessíveis via `git clone`.
 
-## The author's badges
+## Governança dos badges da instância de referência (Phase 13)
 
-The 40 badges are byte-for-byte the ones of the original site (ADR-001). `tests/original-catalog/badges.manifest.json` records the original name, size and SHA-256 of each, and a test checks them.
+Os 40 badges atuais correspondem byte a byte aos do site de referência original (`ADR-001`), registrados com tamanho e SHA-256 em `tests/original-catalog/badges.manifest.json`:
 
-| `source` in the manifest | Count | Origin                                                                                                   |
-| ------------------------ | ----- | -------------------------------------------------------------------------------------------------------- |
-| `target-repository`      | 30    | Already in this repository, with the same hash as the original                                           |
-| `reference-asset-store`  | 10    | Downloaded on 2026-12-11 from the original site's image store; size matches the one recorded in its code |
+| `source` no manifesto   | Quantidade | Origem                                                                                            |
+| ----------------------- | ---------- | ------------------------------------------------------------------------------------------------- |
+| `target-repository`     | 30         | Já presentes no repositório original com o mesmo hash                                             |
+| `reference-asset-store` | 10         | Baixados em 2026-12-11 da loja de imagens da referência; tamanho idêntico ao registrado no código |
 
-Notes:
+Pendências abertas e opções proporcionais de remediação (aguardando decisão do proprietário antes de alteração):
 
-- **Oracle, pending decision:** the four badges carry metadata indicating that they were edited with AI. Compared with Oracle's own images, they have the same name, level and year; the visible differences are the transparent background and the higher resolution. They stay until the owner decides on a replacement.
-- **Microsoft Certified Trainer:** the original file was a WebP named `.png`. Only the extension was corrected.
-- **Information Security Administrator:** the image is 585 × 600 pixels and looks slightly stretched, as on the original site.
+- **Oracle (4 badges — pendência material):** Os arquivos `portal/badges/oracle/*.png` possuem metadados indicando edição por IA (fundo transparente e resolução superior às imagens originais Oracle), além de ausência de confirmação dos termos oficiais da Oracle. _Alternativas de remediação:_ (a) substituir pelos arquivos oficiais originais obtidos diretamente do portal Oracle após confirmar os termos de uso, ou (b) substituir na instância pública por referências textuais/ícones genéricos sob MIT caso o direito de exibição/modificação não seja confirmado.
+- **Redistribuição em repositório público:** Caso deseje eliminar totalmente a exposição de badges de terceiros no repositório público no futuro, será necessário separar/remover `portal/badges/` do repositório público ou utilizar badges próprios genéricos, observando o impacto no histórico Git.
+- **Microsoft Certified Trainer:** O arquivo original era WebP com extensão `.png`; apenas a extensão foi corrigida para `.webp`.
+- **Information Security Administrator:** A imagem possui `585 × 600` pixels, preservando a proporção original do site de referência.
