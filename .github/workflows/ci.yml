@@ -160,10 +160,38 @@ jobs:
           artifact-ids: ${{ needs.quality.outputs.artifact-id }}
           path: dist
       - name: Smoke test the Azure address
-        run: scripts/smoke-test.sh "$URL"
+        run: |
+          url="$(node -p 'require("./portal/portal.json").seo.url ?? ""')"
+          if [ -n "$url" ]; then
+            scripts/smoke-test.sh "$URL" dist --expected-url "$url"
+          else
+            scripts/smoke-test.sh "$URL" dist
+          fi
+        env:
+          URL: ${{ needs.production.outputs.url }}
+      - name: Smoke test the Azure origin for seo.url
+        run: |
+          seo_url="$(node -p 'require("./portal/portal.json").seo.url ?? ""')"
+          if [ -n "$seo_url" ] && [ "${seo_url%/}" != "${URL%/}" ]; then
+            seo_host="$(node -p 'new URL(process.argv[1]).hostname' "$seo_url")"
+            azure_host="$(node -p 'new URL(process.argv[1]).hostname' "$URL")"
+            scripts/smoke-test.sh "$seo_url" dist --connect-to "$seo_host:443:$azure_host:443"
+          else
+            echo "No separate seo.url origin to check."
+          fi
         env:
           URL: ${{ needs.production.outputs.url }}
       - name: Smoke test the portal's own address, from seo.url in portal.json
         run: |
           url="$(node -p 'require("./portal/portal.json").seo.url ?? ""')"
-          if [ -n "$url" ]; then scripts/smoke-test.sh "$url"; else echo "No seo.url set."; fi
+          if [ -n "$url" ]; then
+            args=()
+            if [ "${CLOUDFLARE_PROXY_ENABLED:-}" = "true" ]; then
+              args+=(--require-cloudflare)
+            fi
+            scripts/smoke-test.sh "$url" dist "${args[@]}"
+          else
+            echo "No seo.url set."
+          fi
+        env:
+          CLOUDFLARE_PROXY_ENABLED: ${{ vars.CLOUDFLARE_PROXY_ENABLED }}
