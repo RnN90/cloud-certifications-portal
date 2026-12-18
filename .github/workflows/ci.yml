@@ -103,7 +103,26 @@ jobs:
             fs.writeFileSync("portal/portal.json", JSON.stringify(p, null, 2));
           '
           bun run build
-          bun run preview -- --port 4195 --host 127.0.0.1 >/tmp/preview.log 2>&1 &
+          node -e '
+            const http = require("node:http");
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = path.resolve("dist");
+            const headers = JSON.parse(fs.readFileSync("public/staticwebapp.config.json", "utf8")).globalHeaders;
+            const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".txt": "text/plain" };
+            http.createServer((req, res) => {
+              const reqPath = new URL(req.url, "http://127.0.0.1").pathname;
+              const rel = reqPath === "/" ? "index.html" : reqPath.replace(/^\/+/, "");
+              const file = path.resolve(root, rel);
+              if (file.startsWith(root + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile()) {
+                res.writeHead(200, { ...headers, "content-type": types[path.extname(file)] || "application/octet-stream" });
+                fs.createReadStream(file).pipe(res);
+              } else {
+                res.writeHead(404, { ...headers, "content-type": "text/html" });
+                fs.createReadStream(path.join(root, "404.html")).pipe(res);
+              }
+            }).listen(4195, "127.0.0.1");
+          ' >/tmp/static.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for _ in $(seq 1 20); do
@@ -112,7 +131,7 @@ jobs:
           done
           scripts/smoke-test.sh http://127.0.0.1:4195 dist
           grep -q "Custom Demo Portal" dist/index.html
-          ! grep -qE "https?://" dist/index.html
+          if grep -qE "https?://" dist/index.html; then exit 1; fi
           rm -rf "$pkg"
 
   # Pull requests from forks and from Dependabot never reach this job: they get no secrets.
