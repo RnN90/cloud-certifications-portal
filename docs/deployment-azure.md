@@ -117,7 +117,13 @@ The Free plan allows two custom domains per app, with certificates that Azure is
    ```
 
 4. Wait until `az staticwebapp hostname list` shows the domain as `Ready`. Issuing the certificate can take several minutes.
-5. Set `seo.url` in `portal.json` to the new address and merge it. The canonical link then points to it, and the smoke test also checks it after every deployment, including its certificate and the redirect from HTTP.
+5. Set `seo.url` in `portal.json` to the new address and merge it. The canonical link then points to it, and the smoke test also checks it after every deployment, including its certificate, the redirect from HTTP, the Azure origin directly (`--connect-to`), and—when the custom domain is set as Default—the HTTP 301 redirect from the native `azurestaticapps.net` hostname.
+
+If you enable Cloudflare Proxy (orange cloud) after domain validation:
+
+- Use Cloudflare SSL/TLS mode **Full (strict)** so Cloudflare validates the Azure-managed origin certificate.
+- Set the repository variable `CLOUDFLARE_PROXY_ENABLED` to `true` only if you want `smoke-test` to assert Cloudflare proxy headers (`server: cloudflare`, `cf-ray`).
+- **Certificate renewal:** Azure renews managed certificates automatically via HTTP-01 (`/.well-known/acme-challenge/`). Keep Cloudflare rules from blocking or rewriting `/.well-known/acme-challenge/*` (or switch briefly to **DNS only** if renewal validation requires direct access).
 
 A root domain, such as `example.com`, needs an `ALIAS`, `ANAME` or flattened `CNAME` record instead; see [Microsoft's guide](https://learn.microsoft.com/azure/static-web-apps/custom-domain). The default `azurestaticapps.net` address keeps working.
 
