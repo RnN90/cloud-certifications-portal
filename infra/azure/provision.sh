@@ -8,14 +8,17 @@ set +x
 usage() {
   cat <<'TEXT'
 Usage: infra/azure/provision.sh --subscription ID --location REGION \
-         --resource-group NAME --name NAME [--tag KEY=VALUE]... [--budget-usd AMOUNT]
+         --resource-group NAME --name NAME [--tag KEY=VALUE]... [--budget-usd AMOUNT] \
+         [--allow-devtest-risk] [--allow-existing-rg-region]
 
-  --subscription    Subscription id or name. Dev/test offers are refused: their terms forbid production.
-  --location        Azure region that offers Static Web Apps, such as eastus2.
-  --resource-group  Resource group to create or reuse.
-  --name            Static Web App to create or reuse, on the Free plan.
-  --tag             Tag for new resources. Repeat for each tag.
-  --budget-usd      Monthly cost alert for the resource group, sent to its owners. An alert, not a limit.
+  --subscription              Subscription id or name. Dev/test offers are refused by default.
+  --location                  Azure region that offers Static Web Apps, such as eastus2.
+  --resource-group            Resource group to create or reuse.
+  --name                      Static Web App to create or reuse, on the Free plan.
+  --tag                       Tag for new resources. Repeat for each tag.
+  --budget-usd                Monthly cost alert for the resource group, sent to its owners. An alert, not a limit.
+  --allow-devtest-risk        Explicitly accept dev/test offer terms (does not alter Microsoft licensing).
+  --allow-existing-rg-region  Allow reusing an existing resource group in a different region without modifying it.
 TEXT
 }
 
@@ -23,6 +26,8 @@ die() { echo "✗ $*" >&2; exit 1; }
 ok() { echo "✓ $*"; }
 
 subscription="" location="" group="" name="" budget="" tags=()
+allow_devtest_risk=false
+allow_existing_rg_region=false
 while [ $# -gt 0 ]; do
   case "$1" in
     --subscription) subscription="${2:?}"; shift 2 ;;
@@ -31,6 +36,8 @@ while [ $# -gt 0 ]; do
     --name) name="${2:?}"; shift 2 ;;
     --tag) [[ "${2:?}" == ?*=* ]] || die "tags must look like key=value: $2"; tags+=("$2"); shift 2 ;;
     --budget-usd) budget="${2:?}"; shift 2 ;;
+    --allow-devtest-risk) allow_devtest_risk=true; shift ;;
+    --allow-existing-rg-region) allow_existing_rg_region=true; shift ;;
     -h | --help) usage; exit 0 ;;
     *) usage >&2; die "unknown option $1" ;;
   esac
@@ -45,27 +52,15 @@ export AZURE_CORE_ONLY_SHOW_ERRORS=true
 # Subscription: always explicit, never the CLI default.
 sub_id="$(az account show --subscription "$subscription" --query id -o tsv)" || die "subscription not found"
 [ "$(az account show --subscription "$sub_id" --query state -o tsv)" = Enabled ] || die "subscription is not enabled"
-tenant_id="$(az account show --subscription "$sub_id" --query tenantId -o tsv)"
 normalize() { tr -d ' ' | tr '[:upper:]' '[:lower:]'; }
 want="$(echo "$location" | normalize)"
 sku="Free"
 
-# Owner-authorized exception: strictly scoped to the single target environment; does not alter Microsoft terms.
-owner_exception=false
-if [ "$tenant_id" = "b3ba682c-9d80-4bfc-b381-c11fd243c24a" ] &&
-   [ "$sub_id" = "97c56a3c-a5b7-4758-9c4d-475ca4728dda" ] &&
-   [ "$group" = "RNNCORP" ] &&
-   [ "$name" = "cloud-certifications-portal" ] &&
-   [ "$sku" = "Free" ] &&
-   [ "$want" = "eastus2" ]; then
-  owner_exception=true
-fi
-
 offer="$(az rest --method get --url "https://management.azure.com/subscriptions/$sub_id?api-version=2022-12-01" --query subscriptionPolicies.quotaId -o tsv)"
 case "$offer" in
   MSDN* | *DevTest* | *DEVTEST*)
-    if [ "$owner_exception" = true ]; then
-      echo "! owner-accepted exception for $offer on $sub_id/$group/$name ($sku, $want); does not alter Microsoft terms" >&2
+    if [ "$allow_devtest_risk" = true ]; then
+      echo "! operator-accepted dev/test risk for $offer on $sub_id/$group/$name ($sku, $want); does not alter Microsoft terms" >&2
     else
       die "the subscription is a dev/test offer ($offer); use one that allows production"
     fi
@@ -80,11 +75,11 @@ az provider show -n Microsoft.Web --subscription "$sub_id" \
   die "Static Web Apps is not offered in $location"
 ok "Static Web Apps available in $want"
 
-# Resource group: reuse only when it is in the same region (or under the owner-authorized exception).
+# Resource group: reuse only when it is in the same region (unless explicitly allowed by the operator).
 if [ "$(az group exists -n "$group" --subscription "$sub_id")" = true ]; then
   rg_location="$(az group show -n "$group" --subscription "$sub_id" --query location -o tsv)"
-  if [ "$(echo "$rg_location" | normalize)" != "$want" ] && [ "$owner_exception" != true ]; then
-    die "resource group $group exists in another region"
+  if [ "$(echo "$rg_location" | normalize)" != "$want" ] && [ "$allow_existing_rg_region" != true ]; then
+    die "resource group $group exists in another region ($rg_location)"
   fi
   ok "resource group $group already exists ($rg_location)"
 else

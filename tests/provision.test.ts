@@ -1,5 +1,5 @@
-// Ensures infra/azure/provision.sh keeps strict MSDN/region checks by default and
-// restricts the owner-authorized exception to the exact target environment.
+// Garante que infra/azure/provision.sh mantenha validações seguras por padrão
+// e exija flags explícitas do operador para oferta dev/test ou RG em região diferente.
 import { expect, test } from "bun:test";
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,9 +22,8 @@ set -euo pipefail
 echo "$*" >> "${logFile}"
 case "$1 $2" in
   "account show")
-    if echo "$*" | grep -q -- "--query id"; then echo "\${MOCK_SUB_ID:-97c56a3c-a5b7-4758-9c4d-475ca4728dda}";
+    if echo "$*" | grep -q -- "--query id"; then echo "\${MOCK_SUB_ID:-00000000-0000-0000-0000-000000000001}";
     elif echo "$*" | grep -q -- "--query state"; then echo "Enabled";
-    elif echo "$*" | grep -q -- "--query tenantId"; then echo "\${MOCK_TENANT_ID:-b3ba682c-9d80-4bfc-b381-c11fd243c24a}";
     elif echo "$*" | grep -q -- "--query name"; then echo "Mock Subscription";
     else echo "{}"; fi
     ;;
@@ -49,7 +48,7 @@ case "$1 $2" in
     elif echo "$*" | grep -q -- "--query \\[sku.name"; then
       echo -e "Free\\tEast US 2\\tnone"
     else
-      echo "name: cloud-certifications-portal"
+      echo "name: swa-example-prd"
     fi
     ;;
   "staticwebapp create"|"group create")
@@ -91,94 +90,72 @@ esac
   }
 }
 
-const authorizedArgs = [
+const baseArgs = [
   "--subscription",
-  "97c56a3c-a5b7-4758-9c4d-475ca4728dda",
+  "00000000-0000-0000-0000-000000000001",
   "--location",
   "eastus2",
   "--resource-group",
-  "RNNCORP",
+  "rg-example-prd",
   "--name",
-  "cloud-certifications-portal",
+  "swa-example-prd",
 ];
 
-test("allows only the exact owner-authorized target environment and preserves MSDN notice", () => {
-  const res = runProvision(authorizedArgs, { MOCK_SWA_EXISTS: "false" });
-  expect(res.status).toBe(0);
-  expect(res.stderr).toContain("MSDN_2014-09-01");
-  expect(res.stderr).toContain("does not alter Microsoft terms");
-  expect(res.calls.some((c) => c.startsWith("group create"))).toBe(false);
-  expect(
-    res.calls.some((c) =>
-      c.startsWith("staticwebapp create -n cloud-certifications-portal -g RNNCORP"),
-    ),
-  ).toBe(true);
+test("recusa oferta dev/test por padrão sem flag explícita", () => {
+  const res = runProvision(baseArgs, { MOCK_OFFER: "MSDN_2014-09-01" });
+  expect(res.status).toBe(1);
+  expect(res.stderr).toContain("dev/test offer");
 });
 
-test("remains idempotent when the authorized Static Web App already exists", () => {
-  const res = runProvision(authorizedArgs, { MOCK_SWA_EXISTS: "true" });
-  expect(res.status).toBe(0);
-  expect(res.calls.some((c) => c.startsWith("staticwebapp create"))).toBe(false);
-});
-
-test("rejects MSDN offer for any other subscription, tenant, group, name, or region", () => {
-  const cases: Array<{ args: string[]; env: Record<string, string> }> = [
-    { args: authorizedArgs, env: { MOCK_TENANT_ID: "00000000-0000-0000-0000-000000000000" } },
-    { args: authorizedArgs, env: { MOCK_SUB_ID: "11111111-1111-1111-1111-111111111111" } },
-    {
-      args: [
-        "--subscription",
-        "97c56a3c-a5b7-4758-9c4d-475ca4728dda",
-        "--location",
-        "eastus2",
-        "--resource-group",
-        "OTHER-RG",
-        "--name",
-        "cloud-certifications-portal",
-      ],
-      env: {},
-    },
-    {
-      args: [
-        "--subscription",
-        "97c56a3c-a5b7-4758-9c4d-475ca4728dda",
-        "--location",
-        "eastus2",
-        "--resource-group",
-        "RNNCORP",
-        "--name",
-        "other-app",
-      ],
-      env: {},
-    },
-    {
-      args: [
-        "--subscription",
-        "97c56a3c-a5b7-4758-9c4d-475ca4728dda",
-        "--location",
-        "brazilsouth",
-        "--resource-group",
-        "RNNCORP",
-        "--name",
-        "cloud-certifications-portal",
-      ],
-      env: {},
-    },
-  ];
-
-  for (const c of cases) {
-    const res = runProvision(c.args, c.env);
-    expect(res.status).toBe(1);
-    expect(res.stderr).toContain("dev/test offer");
-  }
-});
-
-test("rejects mismatched resource group region on standard Pay-As-You-Go subscriptions", () => {
-  const res = runProvision(authorizedArgs, {
-    MOCK_OFFER: "PayAsYouGo_2014-09-01",
-    MOCK_SUB_ID: "58e8e79f-c81b-4aa6-a04e-c53068166475",
+test("recusa RG existente em outra região mesmo com --allow-devtest-risk", () => {
+  const res = runProvision([...baseArgs, "--allow-devtest-risk"], {
+    MOCK_OFFER: "MSDN_2014-09-01",
     MOCK_RG_LOCATION: "brazilsouth",
   });
   expect(res.status).toBe(1);
   expect(res.stderr).toContain("exists in another region");
+});
+
+test("permite provisionamento com flags explícitas do operador sem alterar RG existente", () => {
+  const res = runProvision([...baseArgs, "--allow-devtest-risk", "--allow-existing-rg-region"], {
+    MOCK_OFFER: "MSDN_2014-09-01",
+    MOCK_RG_LOCATION: "brazilsouth",
+    MOCK_SWA_EXISTS: "false",
+  });
+  expect(res.status).toBe(0);
+  expect(res.stderr).toContain("does not alter Microsoft terms");
+  expect(res.calls.some((c) => c.startsWith("group create"))).toBe(false);
+  expect(
+    res.calls.some((c) => c.startsWith("staticwebapp create -n swa-example-prd -g rg-example-prd")),
+  ).toBe(true);
+});
+
+test("mantém idempotência quando o Static Web App já existe", () => {
+  const res = runProvision([...baseArgs, "--allow-devtest-risk", "--allow-existing-rg-region"], {
+    MOCK_OFFER: "MSDN_2014-09-01",
+    MOCK_SWA_EXISTS: "true",
+  });
+  expect(res.status).toBe(0);
+  expect(res.calls.some((c) => c.startsWith("staticwebapp create"))).toBe(false);
+});
+
+test("recusa RG em região divergente em assinatura Pay-As-You-Go sem flag explícita", () => {
+  const res = runProvision(baseArgs, {
+    MOCK_OFFER: "PayAsYouGo_2014-09-01",
+    MOCK_RG_LOCATION: "brazilsouth",
+  });
+  expect(res.status).toBe(1);
+  expect(res.stderr).toContain("exists in another region");
+});
+
+test("provisiona normalmente em assinatura Pay-As-You-Go com RG na mesma região", () => {
+  const res = runProvision(baseArgs, {
+    MOCK_OFFER: "PayAsYouGo_2014-09-01",
+    MOCK_RG_LOCATION: "eastus2",
+    MOCK_SWA_EXISTS: "false",
+  });
+  expect(res.status).toBe(0);
+  expect(
+    res.calls.some((c) => c.startsWith("staticwebapp create -n swa-example-prd -g rg-example-prd")),
+  ).toBe(true);
 });
